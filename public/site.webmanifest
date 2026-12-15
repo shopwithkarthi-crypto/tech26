@@ -1,0 +1,13 @@
+{
+  "name": "Tech26 — Everything Technology.",
+  "short_name": "Tech26",
+  "description": "Software, applications, AI, cloud and complete digital solutions.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#08090D",
+  "theme_color": "#08090D",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

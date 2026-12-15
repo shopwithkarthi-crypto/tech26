@@ -1,0 +1,90 @@
+import { lazy, Suspense, useState } from 'react'
+import { useLocation, useOutlet } from 'react-router-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import Header from './Header.jsx'
+import Footer from './Footer.jsx'
+import AlphabetRail from './AlphabetRail.jsx'
+import ErrorBoundary from '@/components/common/ErrorBoundary.jsx'
+import PageLoader from '@/components/common/PageLoader.jsx'
+import ScrollManager from '@/components/common/ScrollManager.jsx'
+import { useScrollTo } from '@/hooks/useLenis.js'
+import { useMediaQuery } from '@/hooks/useMediaQuery.js'
+import { requestScrollRefresh } from '@/utils/scrollRefresh.js'
+import { easing } from '@/config/theme.js'
+
+// Loaded on its own so touch devices never download it. A failed load just
+// leaves the native cursor in place.
+const CustomCursor = lazy(() =>
+  import('@/components/common/CustomCursor.jsx').catch(() => ({ default: () => null })),
+)
+
+/** The playful cursor is for mouse and trackpad users who haven't asked for less motion or more contrast. */
+function useCustomCursor() {
+  const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const moreContrast = useMediaQuery('(prefers-contrast: more)')
+  const forcedColors = useMediaQuery('(forced-colors: active)')
+  return finePointer && !reducedMotion && !moreContrast && !forcedColors
+}
+
+/** Keeps the outgoing page rendered while its exit animation plays. */
+function FrozenOutlet() {
+  const outlet = useOutlet()
+  const [frozen] = useState(outlet)
+  return frozen
+}
+
+export default function RootLayout() {
+  const { pathname } = useLocation()
+  const reducedMotion = useReducedMotion()
+  const scrollTo = useScrollTo()
+  const customCursor = useCustomCursor()
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only-focusable left-4 top-4 z-[100] rounded-full bg-fg px-5 py-3 text-sm font-medium text-bg"
+      >
+        Skip to content
+      </a>
+      <Header />
+      <AlphabetRail />
+
+      <main id="main" tabIndex={-1} className="outline-none">
+        <AnimatePresence
+          mode="wait"
+          initial={false}
+          onExitComplete={() => scrollTo(0, { immediate: true })}
+        >
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: reducedMotion ? 0 : 28 }}
+            animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: easing.outExpo } }}
+            exit={{
+              opacity: 0,
+              y: reducedMotion ? 0 : -18,
+              transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] },
+            }}
+            onAnimationComplete={() => requestScrollRefresh()}
+          >
+            <ErrorBoundary>
+              <Suspense fallback={<PageLoader />}>
+                <FrozenOutlet />
+              </Suspense>
+            </ErrorBoundary>
+            <ScrollManager />
+          </motion.div>
+        </AnimatePresence>
+      </main>
+
+      <Footer />
+
+      {customCursor ? (
+        <Suspense fallback={null}>
+          <CustomCursor />
+        </Suspense>
+      ) : null}
+    </>
+  )
+}

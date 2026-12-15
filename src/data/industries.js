@@ -1,0 +1,173 @@
+/** Industries served. `art` selects the generative SVG illustration. */
+export const industries = [
+  {
+    slug: 'finance-accounting',
+    name: 'Finance & Accounting',
+    summary: 'Accurate books, faster closes and software that respects compliance.',
+    challenges: [
+      'Manual reconciliation across banks and ledgers',
+      'Month-end reporting that depends on spreadsheets',
+      'Strict audit and data-protection requirements',
+    ],
+    solutions: [
+      'Accounting and reconciliation platforms',
+      'Client portals for accounting practices',
+      'Automated document capture and categorisation',
+    ],
+    services: ['custom-software', 'ai-automation', 'cybersecurity'],
+    art: 'ledger',
+  },
+  {
+    slug: 'retail-jewellery',
+    name: 'Retail & Jewellery',
+    summary: 'Stock you can trust down to the tag, and billing that keeps up with rates.',
+    challenges: [
+      'High-value stock tracked by hand',
+      'Daily metal-rate changes affecting every bill',
+      'Multiple branches with no single view',
+    ],
+    solutions: [
+      'Jewellery inventory and billing systems',
+      'Point-of-sale and loyalty programmes',
+      'Branch-wise stock and audit tools',
+    ],
+    services: ['erp-crm', 'custom-software', 'mobile-apps'],
+    art: 'facets',
+  },
+  {
+    slug: 'manufacturing',
+    name: 'Manufacturing',
+    summary: 'Production, inventory and quality data connected end to end.',
+    challenges: [
+      'Production planning on whiteboards and spreadsheets',
+      'Limited visibility into work in progress',
+      'Quality records spread across paper and files',
+    ],
+    solutions: [
+      'Production planning and tracking',
+      'Inventory and material requirement planning',
+      'Shop-floor dashboards and quality logs',
+    ],
+    services: ['erp-crm', 'custom-software', 'cloud-devops'],
+    art: 'grid',
+  },
+  {
+    slug: 'logistics-transportation',
+    name: 'Logistics & Transportation',
+    summary: 'Every shipment, document and milestone visible in one place.',
+    challenges: [
+      'Shipment updates shared by phone and email',
+      'Paperwork scattered across inboxes',
+      'Customers asking “where is my shipment?”',
+    ],
+    solutions: [
+      'Freight booking and tracking portals',
+      'Fleet and route management',
+      'Document automation and customer self-service',
+    ],
+    services: ['custom-software', 'api-integration', 'mobile-apps'],
+    art: 'routes',
+  },
+  {
+    slug: 'healthcare',
+    name: 'Healthcare',
+    summary: 'Patient-friendly digital experiences with privacy at the core.',
+    challenges: [
+      'Appointment no-shows and manual reminders',
+      'Patient records spread across systems',
+      'Sensitive data that must stay protected',
+    ],
+    solutions: [
+      'Appointment and clinic management',
+      'Patient apps and teleconsultation',
+      'Secure records and role-based access',
+    ],
+    services: ['mobile-apps', 'web-applications', 'cybersecurity'],
+    art: 'pulse',
+  },
+  {
+    slug: 'education',
+    name: 'Education',
+    summary: 'Learning platforms that make teaching and administration simpler.',
+    challenges: [
+      'Admissions, fees and attendance on paper',
+      'Learning content scattered across tools',
+      'Parents and students lacking timely updates',
+    ],
+    solutions: [
+      'Learning management systems',
+      'School and institute ERP',
+      'Parent and student mobile apps',
+    ],
+    services: ['web-applications', 'mobile-apps', 'erp-crm'],
+    art: 'blocks',
+  },
+  {
+    slug: 'hospitality',
+    name: 'Hospitality',
+    summary: 'Bookings, guests and operations working from one system.',
+    challenges: [
+      'Reservations split across channels',
+      'Guest preferences forgotten between visits',
+      'Housekeeping and kitchen coordination by phone',
+    ],
+    solutions: [
+      'Booking engines and channel integrations',
+      'Guest experience and loyalty apps',
+      'Operations and housekeeping dashboards',
+    ],
+    services: ['web-applications', 'api-integration', 'mobile-apps'],
+    art: 'orbits',
+  },
+  {
+    slug: 'ecommerce',
+    name: 'E-commerce',
+    summary: 'Storefronts, catalogues and fulfilment that scale with demand.',
+    challenges: [
+      'Slow storefronts losing customers',
+      'Inventory out of sync across channels',
+      'Manual order processing at peak times',
+    ],
+    solutions: [
+      'Headless storefronts and custom checkouts',
+      'Inventory and order management',
+      'Marketplace and payment integrations',
+    ],
+    services: ['web-applications', 'api-integration', 'cloud-devops'],
+    art: 'tiles',
+  },
+  {
+    slug: 'professional-services',
+    name: 'Professional Services',
+    summary: 'Client work, billing and knowledge — organised and automated.',
+    challenges: [
+      'Time and billing tracked separately',
+      'Client documents shared over email',
+      'Expertise locked in individual inboxes',
+    ],
+    solutions: [
+      'Client portals and document workflows',
+      'Time tracking and billing systems',
+      'AI knowledge assistants for internal teams',
+    ],
+    services: ['custom-software', 'ai-automation', 'saas'],
+    art: 'documents',
+  },
+  {
+    slug: 'startups-enterprises',
+    name: 'Startups & Enterprises',
+    summary: 'From a first product to modernising systems at scale.',
+    challenges: [
+      'Turning an idea into a product investors can see',
+      'Legacy systems slowing down change',
+      'Scaling engineering without losing quality',
+    ],
+    solutions: [
+      'MVP and SaaS product development',
+      'Legacy modernisation and cloud migration',
+      'Dedicated product teams',
+    ],
+    services: ['saas', 'it-consulting', 'cloud-devops'],
+    art: 'rise',
+  },
+]

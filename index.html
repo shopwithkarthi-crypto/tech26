@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#08090D" />
+    <meta name="format-detection" content="telephone=no" />
+    <!--seo:start-->
+    <title>Tech26 — Everything Technology.</title>
+    <meta
+      name="description"
+      content="Tech26 builds software, web and mobile applications, AI automation and cloud solutions for businesses worldwide. From A to Z — everything technology."
+    />
+    <!--seo:end-->
+    <script>
+      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      ;(function () {
+        try {
+          var saved = localStorage.getItem('tech26-theme')
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          var meta = document.querySelector('meta[name="theme-color"]')
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#08090D')
+        } catch (e) {}
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div
+        style="
+          padding: 2rem;
+          font-family: system-ui, sans-serif;
+          color: #f8fafc;
+          background: #08090d;
+        "
+      >
+        Tech26 — Everything Technology. Please enable JavaScript to view this website, or email us
+        to discuss your project.
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
