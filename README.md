@@ -163,16 +163,19 @@ numbers), self-hosted through Fontsource.
 - **Lenis** smooth scrolling runs on GSAP's ticker and feeds `ScrollTrigger.update`, so Lenis,
   ScrollTrigger and tweens share one frame loop. It is disabled for `prefers-reduced-motion`.
 - **GSAP** animations use `useGSAP` (from `src/utils/gsap.js`), which scopes tweens and
-  ScrollTriggers to the component and reverts them on unmount. Pinned elements are always children
-  of the component root, so React never removes a node GSAP has wrapped.
+  ScrollTriggers to the component and reverts them on unmount.
 - **Motion** handles UI and page transitions (route changes animate via `AnimatePresence`).
-- **Pinned scrollytelling** (the A-to-Z story and the horizontal process) runs only on screens at
-  least 1024 × 600 px without reduced motion. Elsewhere the same content renders as a natural
-  vertical layout.
-- **WebGL hero** loads on the visitor's first interaction, only on desktop-class devices: a mouse
-  or trackpad, a viewport at least 768 px wide, WebGL, at least 4 CPU cores and 4 GB memory, no
-  data-saver and no reduced motion. Phones, touch-only devices and visitors who never interact see
-  the static SVG version. The canvas pauses when off-screen.
+- **Pinned scrollytelling** (the A-to-Z story and the horizontal process) runs on portrait phones
+  and tablets from 360 px wide, and on screens at least 1024 × 600 px. The query is `PINNED_QUERY`
+  in `src/utils/pinned.js`. Landscape phones, narrower screens and reduced motion get the same
+  content as a natural vertical layout. The stage is held by CSS `sticky` inside a tall section, and
+  ScrollTrigger only scrubs the timeline: GSAP's own `pin` jitters on touch screens.
+- **WebGL hero** needs WebGL, at least 4 CPU cores and 2 GB memory, no data-saver and no reduced
+  motion; everyone else sees the static SVG version. With a mouse or trackpad it loads on the first
+  interaction. On touch screens it loads shortly after the page has finished, with about half the
+  particles, and sways by itself because there is no pointer to follow. It pauses when off-screen.
+- **Hover effects on touch:** service illustrations play while their card is in view, and the
+  product preview changes on tap.
 - **Deferred sections:** on the home page, everything after the pinned process section mounts as
   the visitor approaches it (`DeferredMount`), or during idle time a few seconds after load. This
   halves the work done while the page loads. Only use it below the last pinned section.
@@ -180,6 +183,7 @@ numbers), self-hosted through Fontsource.
   stretches with speed and bounces on click. Each click releases the next letters of the alphabet,
   and finishing Z releases a "26". It loads only for a mouse or trackpad, and not when the visitor
   prefers reduced motion, more contrast or forced colours. Text fields keep the native I-beam.
+  Touch screens get the letters on each tap instead (`TapLetters.jsx`).
   Steer it with `data-cursor` on any link or button:
   - `data-cursor="stick"`: the ring wraps the control's own shape. `Button` sets this by default.
   - `data-cursor="View"` (any other word): shows that word in a filled disc. Keep it short.

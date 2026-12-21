@@ -6,6 +6,7 @@ import SectionHeading from '@/components/ui/SectionHeading.jsx'
 import ServiceVisual from '@/features/services/ServiceVisual.jsx'
 import { bentoOrder, getService } from '@/data/services.js'
 import { paths } from '@/routes/paths.js'
+import { useMediaQuery } from '@/hooks/useMediaQuery.js'
 import { cn } from '@/utils/cn.js'
 
 const spans = {
@@ -18,7 +19,10 @@ const spans = {
 function BentoCard({ service }) {
   const ref = useRef(null)
   const large = service.bento !== 'small'
-  const inView = useInView(ref, { amount: 0.45, once: true })
+  // Small cards wait for a hover. Touch screens have none, so there every
+  // card plays while it is on screen.
+  const touch = useMediaQuery('(hover: none), (pointer: coarse)')
+  const inView = useInView(ref, { amount: 0.45, once: !touch })
 
   // A soft glow follows the pointer across the card.
   const trackPointer = (event) => {
@@ -28,7 +32,10 @@ function BentoCard({ service }) {
   }
 
   return (
-    <li ref={ref} className={cn('group', spans[service.bento], large && inView && 'is-inview')}>
+    <li
+      ref={ref}
+      className={cn('group', spans[service.bento], (large || touch) && inView && 'is-inview')}
+    >
       <Link
         to={paths.service(service.slug)}
         onPointerMove={trackPointer}

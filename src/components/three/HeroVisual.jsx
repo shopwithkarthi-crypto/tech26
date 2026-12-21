@@ -7,11 +7,16 @@ import { cn } from '@/utils/cn.js'
 
 const HeroParticles = lazy(() => import('./HeroParticles.jsx'))
 
+const INTERACTIONS = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll']
+// Long enough for the headline reveal to finish before the 3D work starts.
+const TOUCH_DELAY = 1600
+
 /**
- * Chooses between the WebGL particle hero and its static SVG version.
- * The 3D chunk is requested only after the visitor's first interaction, so it
- * never competes with the page load; the static visual cross-fades out once
- * WebGL is ready. Visitors who never interact keep the static visual.
+ * Chooses between the WebGL particle hero and its static SVG version, which
+ * cross-fades out once WebGL is ready. The 3D chunk never competes with the
+ * page load: with a mouse it waits for the first interaction. On touch the
+ * first interaction is usually a scroll away from the hero, so there it loads
+ * by itself shortly after the page has finished loading.
  */
 export default function HeroVisual({ progressRef, className }) {
   const containerRef = useRef(null)
@@ -19,16 +24,23 @@ export default function HeroVisual({ progressRef, className }) {
   const [enabled, setEnabled] = useState(false)
   const [ready, setReady] = useState(false)
   const [active, setActive] = useState(true)
+  const { touch } = getDeviceCapability()
 
   useEffect(() => {
     const capability = getDeviceCapability()
     if (!capability.rich3d) return undefined
     let cancelled = false
     let cancelIdle = () => {}
-    const events = ['pointermove', 'pointerdown', 'keydown', 'wheel', 'scroll']
+    let timer = 0
 
-    const start = () => {
-      events.forEach((name) => window.removeEventListener(name, start))
+    const stopListening = () => {
+      INTERACTIONS.forEach((name) => window.removeEventListener(name, start))
+      window.removeEventListener('load', startSoon)
+      window.clearTimeout(timer)
+    }
+
+    function start() {
+      stopListening()
       cancelIdle = whenIdle(() => {
         if (cancelled || !canCreateWebGLContext()) return
         // The "26" is rasterised from the display font, so wait for it to load.
@@ -42,11 +54,21 @@ export default function HeroVisual({ progressRef, className }) {
       }, 1200)
     }
 
-    events.forEach((name) => window.addEventListener(name, start, { passive: true, once: true }))
+    function startSoon() {
+      timer = window.setTimeout(start, TOUCH_DELAY)
+    }
+
+    if (!capability.touch) {
+      INTERACTIONS.forEach((name) => window.addEventListener(name, start, { passive: true }))
+    } else if (document.readyState === 'complete') {
+      startSoon()
+    } else {
+      window.addEventListener('load', startSoon)
+    }
 
     return () => {
       cancelled = true
-      events.forEach((name) => window.removeEventListener(name, start))
+      stopListening()
       cancelIdle()
     }
   }, [])
@@ -79,7 +101,8 @@ export default function HeroVisual({ progressRef, className }) {
               )}
               theme={theme}
               active={active}
-              count={8500}
+              count={touch ? 4500 : 8500}
+              sway={touch}
               progressRef={progressRef}
               onReady={() => setReady(true)}
             />

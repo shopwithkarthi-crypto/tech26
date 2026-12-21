@@ -5,6 +5,7 @@ import { alphabet, brandLetters, storyLines } from '@/data/alphabet.js'
 import { useMediaQuery } from '@/hooks/useMediaQuery.js'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion.js'
 import { gsap, useGSAP } from '@/utils/gsap.js'
+import { PINNED_QUERY } from '@/utils/pinned.js'
 import { cn } from '@/utils/cn.js'
 
 // Timeline units for the pinned story (the whole timeline is scrubbed by scroll).
@@ -14,13 +15,13 @@ const SCAN_END = 7.4
 /**
  * The signature section: a giant 26, four statements, and the alphabet lit
  * letter by letter from A to Z before T, E, C and H leave the grid to spell
- * the wordmark. Pinned and scroll-scrubbed on desktop; a readable static
- * index on small screens and for reduced motion.
+ * the wordmark. Pinned and scroll-scrubbed; a readable static index for
+ * reduced motion and where the stage cannot fit (see PINNED_QUERY).
  */
 export default function StorySection() {
-  const desktop = useMediaQuery('(min-width: 1024px) and (min-height: 600px)')
+  const fits = useMediaQuery(PINNED_QUERY)
   const reducedMotion = usePrefersReducedMotion()
-  return desktop && !reducedMotion ? <StoryPinned /> : <StoryStatic />
+  return fits && !reducedMotion ? <StoryPinned /> : <StoryStatic />
 }
 
 /** Centre of an element relative to an ancestor, ignoring CSS transforms. */
@@ -64,16 +65,19 @@ function StoryPinned() {
 
       gsap.set(lines.slice(1), { yPercent: 110, autoAlpha: 0 })
       gsap.set(targets, { autoAlpha: 0 })
+      // Hidden up front: a staggered fromTo only applies its start values when
+      // each letter's turn comes, so they would show, blink out and fade in.
+      gsap.set(cells, { autoAlpha: 0, y: 28 })
 
       const tl = gsap.timeline({
         defaults: { ease: 'none', duration: 1 },
         scrollTrigger: {
-          trigger: stage,
+          // The stage is held by CSS `sticky` inside the tall section, which
+          // stays steady on touch where script-driven pinning jitters.
+          trigger: rootRef.current,
           start: 'top top',
-          end: '+=460%',
-          pin: true,
+          end: 'bottom bottom',
           scrub: 0.8,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       })
@@ -151,22 +155,29 @@ function StoryPinned() {
   const current = active >= 0 && active < 26 ? alphabet[active] : null
 
   return (
-    <section ref={rootRef} aria-labelledby="story-title" className="relative">
+    <section
+      ref={rootRef}
+      aria-labelledby="story-title"
+      className="relative h-[480svh] lg:h-[560svh]"
+    >
       <StoryScreenReaderCopy />
-      <div data-stage className="relative h-[100svh] overflow-hidden" aria-hidden="true">
+      <div data-stage className="sticky top-0 h-[100svh] overflow-hidden" aria-hidden="true">
         <div className="hairline-grid absolute inset-0 opacity-30 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
-        <div className="shell relative grid h-full grid-cols-12 items-center gap-10">
-          <div className="col-span-6 flex flex-col justify-center">
+        <div className="shell relative flex h-full flex-col justify-center gap-[2.6svh] pb-[2svh] pt-16 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10 lg:py-0">
+          <div className="flex flex-col justify-center lg:col-span-6">
             <div
               data-num
-              className="select-none font-display text-[clamp(9rem,21vw,22rem)] font-bold leading-[0.78] tracking-[-0.07em] text-gradient"
+              className="select-none font-display text-[min(38vw,20svh)] -mt-[0.1em] font-bold leading-[0.78] tracking-[-0.07em] text-gradient pt-[0.1em] lg:text-[clamp(9rem,21vw,22rem)]"
             >
               26
             </div>
-            <div className="mt-10 grid">
+            <div className="mt-[2.4svh] grid lg:mt-10">
               {storyLines.map((line) => (
                 <div key={line} className="overflow-hidden pb-2 [grid-area:1/1]">
-                  <p data-line className="max-w-[14ch] text-h2 font-semibold">
+                  <p
+                    data-line
+                    className="max-w-[20ch] font-display text-[clamp(1.375rem,min(7.4vw,4.4svh),3rem)] font-semibold leading-none tracking-[-0.035em] lg:max-w-[14ch] lg:text-h2"
+                  >
                     {line}
                   </p>
                 </div>
@@ -174,23 +185,26 @@ function StoryPinned() {
             </div>
           </div>
 
-          <div className="relative col-span-6">
-            <div className="grid grid-cols-6 gap-2">
+          <div className="relative lg:col-span-6">
+            <div className="grid grid-cols-6 gap-1.5 lg:gap-2">
               {alphabet.map((item, index) => (
                 <AlphabetCell key={item.letter} item={item} index={index} active={active} />
               ))}
             </div>
 
-            <div data-caption className="mt-7 flex h-[4.5rem] items-start gap-5">
+            <div
+              data-caption
+              className="mt-[2svh] flex h-12 items-center lg:mt-7 lg:h-[4.5rem] lg:items-start"
+            >
               {current ? (
                 <motion.div
                   key={current.letter}
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className="flex items-baseline gap-5"
+                  className="flex items-baseline gap-4 lg:gap-5"
                 >
-                  <span className="font-mono text-[2.4rem] font-medium leading-none text-accent">
+                  <span className="font-mono text-[1.9rem] font-medium leading-none text-accent lg:text-[2.4rem]">
                     {current.letter}
                   </span>
                   <span className="font-display text-h3 font-medium">{current.name}</span>
@@ -200,7 +214,7 @@ function StoryPinned() {
 
             <div
               data-progress-wrap
-              className="flex items-center gap-3 font-mono text-xs text-muted"
+              className="mt-[1svh] flex items-center gap-3 font-mono text-xs text-muted lg:mt-0"
             >
               <span>A</span>
               <span className="relative h-px flex-1 bg-line">
@@ -210,16 +224,16 @@ function StoryPinned() {
             </div>
 
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="flex font-display text-[clamp(4.5rem,9.5vw,10rem)] font-bold leading-none tracking-[-0.05em]">
+              <div className="flex font-display text-[min(20vw,16svh)] font-bold leading-none tracking-[-0.05em] lg:text-[clamp(4.5rem,9.5vw,10rem)]">
                 {brandLetters.map((letter) => (
                   <span key={letter} data-target className="inline-block">
                     {letter}
                   </span>
                 ))}
-                <span data-target className="inline-block text-gradient">
+                <span data-target className="-mx-[0.06em] inline-block px-[0.06em] text-gradient">
                   2
                 </span>
-                <span data-target className="inline-block text-gradient">
+                <span data-target className="-mx-[0.06em] inline-block px-[0.06em] text-gradient">
                   6
                 </span>
               </div>
@@ -238,7 +252,7 @@ function AlphabetCell({ item, index, active }) {
   return (
     <div
       data-cell={item.letter}
-      className="relative flex h-[min(9.2vh,5.75rem)] items-center justify-center"
+      className="relative flex h-[min(6.4svh,5rem)] items-center justify-center lg:h-[min(9.2vh,5.75rem)]"
     >
       <span
         data-frame
@@ -297,7 +311,7 @@ function StoryStatic() {
         </h2>
         <p
           aria-hidden="true"
-          className="font-display text-[clamp(8rem,42vw,16rem)] font-bold leading-[0.8] tracking-[-0.07em] text-gradient"
+          className="font-display text-[clamp(8rem,42vw,16rem)] -mt-[0.1em] font-bold leading-[0.8] tracking-[-0.07em] text-gradient pt-[0.1em]"
         >
           26
         </p>

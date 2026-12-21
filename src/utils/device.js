@@ -2,31 +2,30 @@ let cached
 let webglContextSupport
 
 /**
- * Decide whether the device should render WebGL scenes. Heavy 3D is reserved
- * for desktop-class devices with a mouse or trackpad. Phones and touch-only
- * devices, reduced-motion users, data-saver mode, low core or memory counts
- * and browsers without WebGL get the static SVG version instead.
+ * Decide whether the device should render WebGL scenes. Phones and tablets
+ * do, with a lighter scene (see `touch`). Reduced-motion users, data-saver
+ * mode, very low core or memory counts and browsers without WebGL get the
+ * SVG version instead.
  *
  * These checks are cheap and safe to run during page load. Whether a WebGL
  * context can really be created is confirmed later by canCreateWebGLContext().
  */
 export function getDeviceCapability() {
   if (cached) return cached
-  if (typeof window === 'undefined') return { webgl: false, rich3d: false, mobile: false }
+  if (typeof window === 'undefined') return { webgl: false, rich3d: false, touch: false }
 
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
   const saveData = Boolean(navigator.connection?.saveData)
   const cores = navigator.hardwareConcurrency ?? 4
   const memory = navigator.deviceMemory ?? 4
-  const mobile = window.matchMedia?.('(max-width: 767px)').matches ?? false
-  const finePointer = window.matchMedia?.('(hover: hover) and (pointer: fine)').matches ?? false
+  const touch = window.matchMedia?.('(pointer: coarse)').matches ?? false
 
   const webgl = 'WebGLRenderingContext' in window
-  const lowPower = saveData || cores < 4 || memory < 4
+  const lowPower = saveData || cores < 4 || memory < 2
   cached = {
     webgl,
-    rich3d: webgl && finePointer && !mobile && !reducedMotion && !lowPower,
-    mobile,
+    rich3d: webgl && !reducedMotion && !lowPower,
+    touch,
     reducedMotion,
   }
   return cached

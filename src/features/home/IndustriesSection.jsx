@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRightIcon } from 'lucide-react'
+import MaskReveal from '@/components/animations/MaskReveal.jsx'
 import SectionHeading from '@/components/ui/SectionHeading.jsx'
 import IndustryArt from '@/features/industries/IndustryArt.jsx'
 import { industries } from '@/data/industries.js'
@@ -114,9 +115,9 @@ export default function IndustriesSection() {
                 data-cursor="Explore"
                 className="block overflow-hidden rounded-[1.5rem] border border-line bg-surface"
               >
-                <div className="aspect-[4/3] border-b border-line p-4">
+                <MaskReveal className="aspect-[4/3] border-b border-line p-4">
                   <IndustryArt variant={item.art} />
-                </div>
+                </MaskReveal>
                 <div className="p-5">
                   <h3 className="text-xl font-semibold tracking-[-0.02em]">{item.name}</h3>
                   <p className="mt-2 text-sm text-muted">{item.summary}</p>

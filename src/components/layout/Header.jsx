@@ -83,7 +83,7 @@ export default function Header() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-transform duration-500 ease-out-expo',
-          hidden && !megaOpen ? '-translate-y-full' : 'translate-y-0',
+          hidden && !megaOpen ? '-translate-y-[calc(100%+3rem)]' : 'translate-y-0',
         )}
       >
         <div

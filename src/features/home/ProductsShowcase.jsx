@@ -6,15 +6,30 @@ import ProductMockup from '@/features/products/ProductMockup.jsx'
 import { productStatus, products } from '@/data/products.js'
 import { paths } from '@/routes/paths.js'
 import { easing } from '@/config/theme.js'
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion.js'
 import { cn } from '@/utils/cn.js'
 
 /**
  * Product concepts as a tab list: choosing a product swaps the layered
  * interface preview. Tabs follow the WAI-ARIA pattern (arrow keys move focus).
+ * Small screens get a swipeable row of tabs right above the preview, so the
+ * change is visible when a product is tapped.
  */
 export default function ProductsShowcase() {
   const [index, setIndex] = useState(0)
   const product = products[index]
+  const reducedMotion = usePrefersReducedMotion()
+
+  // Bring the tapped tab to the middle of the swipeable row.
+  const choose = (event, itemIndex) => {
+    setIndex(itemIndex)
+    const tab = event.currentTarget
+    const row = tab.parentElement
+    row.scrollTo({
+      left: tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    })
+  }
 
   const onKeyDown = (event) => {
     const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }
@@ -41,7 +56,7 @@ export default function ProductsShowcase() {
             aria-label="Product concepts"
             aria-orientation="vertical"
             onKeyDown={onKeyDown}
-            className="flex flex-col border-t border-line lg:col-span-5"
+            className="no-scrollbar relative -mx-5 flex gap-2 overflow-x-auto px-5 lg:col-span-5 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:border-t lg:border-line lg:px-0"
           >
             {products.map((item, itemIndex) => {
               const selected = itemIndex === index
@@ -54,9 +69,15 @@ export default function ProductsShowcase() {
                   aria-selected={selected}
                   aria-controls="product-panel"
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setIndex(itemIndex)}
-                  onPointerEnter={() => setIndex(itemIndex)}
-                  className="group flex items-center gap-5 border-b border-line py-4 text-left"
+                  onClick={(event) => choose(event, itemIndex)}
+                  onPointerEnter={(event) => {
+                    // Touch also "enters" when a swipe begins; only a mouse hovers.
+                    if (event.pointerType === 'mouse') setIndex(itemIndex)
+                  }}
+                  className={cn(
+                    'group flex shrink-0 items-center gap-2.5 rounded-full border px-4 py-2.5 text-left transition-colors duration-300 lg:gap-5 lg:rounded-none lg:border-x-0 lg:border-t-0 lg:border-line lg:bg-transparent lg:px-0 lg:py-4',
+                    selected ? 'border-accent bg-accent/10' : 'border-line',
+                  )}
                 >
                   <span
                     className={cn(
@@ -68,8 +89,8 @@ export default function ProductsShowcase() {
                   </span>
                   <span
                     className={cn(
-                      'font-display text-lg font-medium tracking-[-0.02em] transition-[color,transform] duration-500 ease-out-expo md:text-xl',
-                      selected ? 'translate-x-1 text-fg' : 'text-muted group-hover:text-fg',
+                      'whitespace-nowrap font-display text-[0.95rem] font-medium tracking-[-0.02em] transition-[color,transform] duration-500 ease-out-expo lg:whitespace-normal lg:text-xl',
+                      selected ? 'text-fg lg:translate-x-1' : 'text-muted group-hover:text-fg',
                     )}
                   >
                     {item.name}

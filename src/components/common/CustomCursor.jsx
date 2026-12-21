@@ -1,16 +1,9 @@
 import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { resolveCursorTarget } from '@/utils/cursorTarget.js'
+import { releaseLetters } from '@/utils/letterBurst.js'
 
-const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-const LETTERS_PER_CLICK = 4
-const MAX_PARTICLES = 40
 const STICK_PADDING = 10
-const BURST_COLORS = ['var(--c-accent)', 'var(--c-fg)', 'var(--color-violet, #7c3aed)']
-const EASE_OUT_EXPO = 'cubic-bezier(0.16, 1, 0.3, 1)'
-
-// Module scope so the alphabet keeps counting across route changes.
-let alphabetIndex = 0
 
 /** Frame-rate independent version of "move `perFrame` of the way each frame". */
 function smoothing(perFrame, dt) {
@@ -19,21 +12,6 @@ function smoothing(perFrame, dt) {
 
 function isHoverPointer(event) {
   return event.pointerType === 'mouse' || event.pointerType === 'pen'
-}
-
-/** The next letters of the alphabet; finishing Z adds a "26" to the burst. */
-function nextGlyphs() {
-  const glyphs = []
-  for (let i = 0; i < LETTERS_PER_CLICK; i += 1) {
-    glyphs.push(ALPHABET[alphabetIndex])
-    alphabetIndex += 1
-    if (alphabetIndex === ALPHABET.length) {
-      alphabetIndex = 0
-      glyphs.push('26')
-      break
-    }
-  }
-  return glyphs
 }
 
 /**
@@ -133,50 +111,6 @@ export default function CustomCursor() {
       setAttr('data-visible', 'false')
     }
 
-    const releaseLetters = (x, y) => {
-      if (burst.childElementCount > MAX_PARTICLES) return
-      const glyphs = nextGlyphs()
-      const spread = (Math.PI * 2) / glyphs.length
-      const offset = Math.random() * Math.PI * 2
-
-      glyphs.forEach((glyph, i) => {
-        const finale = glyph === '26'
-        const span = document.createElement('span')
-        span.textContent = glyph
-        if (finale) span.className = 'is-finale'
-        else span.style.color = BURST_COLORS[i % BURST_COLORS.length]
-        burst.append(span)
-
-        const theta = finale ? -Math.PI / 2 : offset + i * spread + (Math.random() - 0.5) * 0.7
-        const distance = finale ? 78 : 34 + Math.random() * 34
-        const toX = x + Math.cos(theta) * distance
-        const toY = y + Math.sin(theta) * distance
-        const spin = finale ? 0 : (Math.random() - 0.5) * 90
-        const duration = finale ? 1400 : 700 + Math.random() * 250
-
-        span.animate(
-          [
-            { transform: `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(0.3)` },
-            {
-              transform: `translate3d(${toX}px, ${toY}px, 0) translate(-50%, -50%) rotate(${spin}deg) scale(${finale ? 1.25 : 1})`,
-            },
-          ],
-          { duration, easing: EASE_OUT_EXPO, fill: 'forwards' },
-        )
-        const fade = span.animate(
-          [
-            { opacity: 0 },
-            { opacity: 1, offset: 0.08 },
-            { opacity: 1, offset: 0.5 },
-            { opacity: 0 },
-          ],
-          { duration, fill: 'forwards' },
-        )
-        fade.onfinish = () => span.remove()
-        fade.oncancel = () => span.remove()
-      })
-    }
-
     function tick(now) {
       frame = 0
       const dt = last ? Math.min(now - last, 50) : 16.667
@@ -268,7 +202,7 @@ export default function CustomCursor() {
       pressed = true
       wake()
       if (event.button === 0 && visible && current.state !== 'text') {
-        releaseLetters(event.clientX, event.clientY)
+        releaseLetters(burst, event.clientX, event.clientY)
       }
     }
 

@@ -21,9 +21,9 @@ const MORPH_DELAY = 0.9
 const MORPH_DURATION = 2.6
 const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
-function Particles({ count, theme, progressRef, pointerRef }) {
+function Particles({ count, theme, sway, progressRef, pointerRef }) {
   const groupRef = useRef(null)
-  const { gl } = useThree()
+  const { gl, size } = useThree()
 
   const geometry = useMemo(() => {
     const sphere = spherePositions(count)
@@ -62,9 +62,15 @@ function Particles({ count, theme, progressRef, pointerRef }) {
     material.uniforms.uColorA.value.set(light ? palette.primary : palette.electric)
     material.uniforms.uColorB.value.set(palette.violet)
     material.uniforms.uOpacity.value = light ? 0.85 : 0.9
-    material.uniforms.uSize.value = light ? 30 : 26
     material.needsUpdate = true
   }, [material, theme])
+
+  // Points are sized in pixels, so shrink them with the canvas to keep the
+  // "26" crisp on small screens.
+  useEffect(() => {
+    const fit = Math.min(1, Math.max(0.5, size.height / 600))
+    material.uniforms.uSize.value = (theme === 'light' ? 30 : 26) * fit
+  }, [material, theme, size.height])
 
   useEffect(
     () => () => {
@@ -86,7 +92,10 @@ function Particles({ count, theme, progressRef, pointerRef }) {
 
     const group = groupRef.current
     if (group) {
-      const pointer = pointerRef.current
+      // Without a mouse to follow, the scene rocks gently by itself.
+      const pointer = sway
+        ? { x: Math.sin(time * 0.55) * 0.9, y: Math.sin(time * 0.4) * 0.5 }
+        : pointerRef.current
       const ease = 1 - Math.pow(0.001, delta)
       group.rotation.y += (pointer.x * 0.35 - group.rotation.y) * ease * 0.6
       group.rotation.x += (-pointer.y * 0.22 - group.rotation.x) * ease * 0.6
@@ -104,17 +113,26 @@ function Particles({ count, theme, progressRef, pointerRef }) {
  * Interactive WebGL hero. Loaded lazily, only on capable devices, and paused
  * whenever it scrolls out of view.
  */
-export default function HeroParticles({ className, theme, active, progressRef, count, onReady }) {
+export default function HeroParticles({
+  className,
+  theme,
+  active,
+  progressRef,
+  count,
+  sway = false,
+  onReady,
+}) {
   const pointerRef = useRef({ x: 0, y: 0 })
 
   useEffect(() => {
+    if (sway) return undefined
     const onMove = (event) => {
       pointerRef.current.x = (event.clientX / window.innerWidth) * 2 - 1
       pointerRef.current.y = (event.clientY / window.innerHeight) * 2 - 1
     }
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => window.removeEventListener('pointermove', onMove)
-  }, [])
+  }, [sway])
 
   return (
     <div className={className}>
@@ -126,7 +144,13 @@ export default function HeroParticles({ className, theme, active, progressRef, c
         onCreated={() => onReady?.()}
         style={{ pointerEvents: 'none' }}
       >
-        <Particles count={count} theme={theme} progressRef={progressRef} pointerRef={pointerRef} />
+        <Particles
+          count={count}
+          theme={theme}
+          sway={sway}
+          progressRef={progressRef}
+          pointerRef={pointerRef}
+        />
       </Canvas>
     </div>
   )

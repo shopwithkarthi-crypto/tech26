@@ -12,19 +12,30 @@ import { useMediaQuery } from '@/hooks/useMediaQuery.js'
 import { requestScrollRefresh } from '@/utils/scrollRefresh.js'
 import { easing } from '@/config/theme.js'
 
-// Loaded on its own so touch devices never download it. A failed load just
-// leaves the native cursor in place.
+// Loaded on their own so each device only downloads the one it uses. A failed
+// load just leaves the page without the effect.
 const CustomCursor = lazy(() =>
   import('@/components/common/CustomCursor.jsx').catch(() => ({ default: () => null })),
 )
 
-/** The playful cursor is for mouse and trackpad users who haven't asked for less motion or more contrast. */
-function useCustomCursor() {
+const TapLetters = lazy(() =>
+  import('@/components/common/TapLetters.jsx').catch(() => ({ default: () => null })),
+)
+
+/**
+ * The playful pointer effect for this device: the custom cursor for a mouse or
+ * trackpad, letters on tap for touch, and nothing for visitors who have asked
+ * for less motion or more contrast.
+ */
+function usePointerEffect() {
   const finePointer = useMediaQuery('(hover: hover) and (pointer: fine)')
+  const touch = useMediaQuery('(pointer: coarse)')
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const moreContrast = useMediaQuery('(prefers-contrast: more)')
   const forcedColors = useMediaQuery('(forced-colors: active)')
-  return finePointer && !reducedMotion && !moreContrast && !forcedColors
+  if (reducedMotion || moreContrast || forcedColors) return null
+  if (finePointer) return CustomCursor
+  return touch ? TapLetters : null
 }
 
 /** Keeps the outgoing page rendered while its exit animation plays. */
@@ -38,7 +49,7 @@ export default function RootLayout() {
   const { pathname } = useLocation()
   const reducedMotion = useReducedMotion()
   const scrollTo = useScrollTo()
-  const customCursor = useCustomCursor()
+  const PointerEffect = usePointerEffect()
 
   return (
     <>
@@ -80,9 +91,9 @@ export default function RootLayout() {
 
       <Footer />
 
-      {customCursor ? (
+      {PointerEffect ? (
         <Suspense fallback={null}>
-          <CustomCursor />
+          <PointerEffect />
         </Suspense>
       ) : null}
     </>

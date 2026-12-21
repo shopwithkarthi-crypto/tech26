@@ -1,7 +1,8 @@
 /**
  * Contextual illustrations for service cards. Each is drawn with SVG or
  * plain elements so it inherits the theme, and animates only while its card
- * is hovered, focused or (for large cards) in view — see `.visual-anim`.
+ * is hovered, focused or in view (large cards, and every card on touch
+ * screens) — see `.visual-anim`.
  */
 const anim = (name, duration, delay = 0, extra = '') => ({
   animation: `${name} ${duration}s ${extra || 'var(--ease-out-expo)'} ${delay}s infinite alternate`,

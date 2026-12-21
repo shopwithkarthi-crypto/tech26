@@ -111,7 +111,7 @@ function ScrollIndicator() {
   return (
     <div
       aria-hidden="true"
-      className="absolute bottom-8 right-[clamp(1.25rem,4.2vw,3.75rem)] hidden flex-col items-center gap-3 md:flex"
+      className="absolute bottom-8 right-[clamp(1.25rem,4.2vw,3.75rem)] flex flex-col items-center gap-3"
     >
       <span className="font-mono text-[11px] text-muted [writing-mode:vertical-rl]">
         Scroll to explore
