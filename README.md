@@ -1,11 +1,11 @@
 # Tech26 — Everything Technology.
 
 The corporate website for **Tech26**: a React single-page application with immersive A-to-Z
-scrollytelling, an interactive WebGL hero, dark and light themes, and a project-inquiry form.
+scrollytelling, an interactive WebGL hero, and dark and light themes.
 
 - **Stack:** React 19 (JavaScript/JSX only), Vite 6, Tailwind CSS 4, React Router 7, GSAP +
   ScrollTrigger, Motion for React, Lenis, Three.js with React Three Fiber, Lucide icons,
-  React Hook Form + Zod, ESLint, Prettier and Vitest.
+  ESLint, Prettier and Vitest.
 - **Output:** static files in `dist/`, deployable to Vercel, Netlify or any static host.
 
 ---
@@ -37,56 +37,25 @@ All site-specific values live in environment variables, read by
 [`src/config/site.js`](src/config/site.js). See [`.env.example`](.env.example) for the full,
 commented list. **Set these before going live:**
 
-| Variable                  | Purpose                                                                  |
-| ------------------------- | ------------------------------------------------------------------------ |
-| `VITE_SITE_URL`           | Public URL — used for canonical links, Open Graph tags and `sitemap.xml` |
-| `VITE_CONTACT_EMAIL`      | Shown across the site and used by the email fallback of the inquiry form |
-| `VITE_CONTACT_PHONE`      | Optional phone number (hidden when empty)                                |
-| `VITE_WHATSAPP_NUMBER`    | Optional WhatsApp number, digits only (hidden when empty)                |
-| `VITE_SOCIAL_*`           | Social profiles — only the ones you set are shown in the footer          |
-| `VITE_CONTACT_ENDPOINT`   | HTTPS endpoint that receives inquiries as JSON (see below)               |
-| `VITE_TURNSTILE_SITE_KEY` | Optional Cloudflare Turnstile site key for spam protection               |
+| Variable               | Purpose                                                                       |
+| ---------------------- | ----------------------------------------------------------------------------- |
+| `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml`      |
+| `VITE_CONTACT_EMAIL`   | Shown across the site                                                         |
+| `VITE_CONTACT_PHONE`   | Optional phone number (hidden when empty)                                     |
+| `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code; every WhatsApp button is hidden without it |
+| `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer               |
 
 `VITE_*` variables are embedded in the public bundle. **Never put secrets in them.**
 
-### The project inquiry form
+### How visitors get in touch
 
-The form validates on the client with Zod and is honest about its state:
+There is no contact form. The contact page lists email, WhatsApp and phone, whichever are configured.
+Set `VITE_WHATSAPP_NUMBER` to show the floating WhatsApp button on every page, the "Chat on WhatsApp"
+button in the closing banner, and the links in the contact page and footer.
 
-- **No endpoint configured (default):** a notice says online submission isn't connected. Submitting
-  opens the visitor's email app with the inquiry filled in, addressed to `VITE_CONTACT_EMAIL`, and
-  offers a "copy inquiry text" fallback. It never shows a fake success message.
-- **Endpoint configured:** the form `POST`s JSON to `VITE_CONTACT_ENDPOINT` and shows success only
-  on a `2xx` response. Errors are shown with a retry path and the email address.
-
-Payload sent to the endpoint:
-
-```json
-{
-  "fullName": "…",
-  "company": "…",
-  "email": "…",
-  "phone": "…",
-  "country": "…",
-  "service": "web-applications",
-  "serviceLabel": "Web Application Development",
-  "budget": "US$5,000 – 15,000",
-  "timeline": "Within 1–3 months",
-  "description": "…",
-  "consent": true,
-  "source": "https://…/contact",
-  "submittedAt": "ISO-8601",
-  "turnstileToken": "…"
-}
-```
-
-Any service that accepts JSON works: your own API, a Vercel or Netlify function that sends email
-(Resend, Postmark, SES…), or a form backend such as Formspree. Keep provider API keys on the
-server side. Spam protection is layered: a hidden honeypot field, a minimum fill time and, when
-`VITE_TURNSTILE_SITE_KEY` is set, a Cloudflare Turnstile widget. **Verify the Turnstile token on
-your server** with the matching secret key.
-
-Links can pre-fill the form: `/contact?service=mobile-apps` or `/contact?product=freight-logistics`.
+Service and product pages link to `/contact?service=mobile-apps` or
+`/contact?product=freight-logistics`, which puts that name in the email subject and the first WhatsApp
+message (`src/utils/contactLinks.js`).
 
 ---
 
@@ -116,7 +85,7 @@ Before launch:
 - **Open positions:** add roles to `openings` in `src/data/company.js`. When the list is empty the
   careers page shows a "send us your profile" message instead.
 - **Legal pages** describe how this build handles data (no analytics cookies, theme stored
-  locally, optional Turnstile). Have them reviewed by a qualified professional, and update them if
+  locally, contact by email and WhatsApp). Have them reviewed by a qualified professional, and update them if
   you add analytics, cookies or other third-party services. Set `VITE_LEGAL_LAST_UPDATED`.
 - No statistics, client counts, awards or testimonials are included. Add them only when they are
   real and verifiable.
@@ -137,11 +106,10 @@ src/
   config/          site.js (brand, contact, env), seo.js (route metadata), theme.js (tokens)
   context/         ThemeProvider, SmoothScrollProvider (Lenis)
   data/            all page content
-  features/        home, services, products, industries, portfolio, insights, contact
+  features/        home, services, products, industries, portfolio, insights
   hooks/           useMediaQuery, usePrefersReducedMotion, useTheme, useLenis/useScrollTo
   pages/           one component per route (lazy-loaded except the home page)
   routes/          AppRoutes.jsx, paths.js
-  services/        contactService.js (inquiry submission and email fallback)
   styles/          index.css — Tailwind 4 theme tokens, utilities, keyframes
   utils/           gsap.js (plugin registration), structuredData.js, device.js, cn.js
 scripts/
@@ -214,10 +182,9 @@ numbers), self-hosted through Fontsource.
   search performance on other engines becomes a priority, the next step is full HTML prerendering
   (for example a `react-dom/static` build step or migrating routes to a framework with static
   generation).
-- Accessibility: semantic landmarks, a skip link, visible focus rings, labelled form controls with
-  `aria-invalid` and linked error messages, keyboard-operable mega menu, focus-trapped mobile menu,
-  WAI-ARIA tabs for the product showcase, screen-reader copy for the visual A-to-Z story, and
-  reduced-motion support throughout.
+- Accessibility: semantic landmarks, a skip link, visible focus rings, a
+  keyboard-operable mega menu, a focus-trapped mobile menu, WAI-ARIA tabs for the product showcase,
+  screen-reader copy for the visual A-to-Z story, and reduced-motion support throughout.
 
 ---
 

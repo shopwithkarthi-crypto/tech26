@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { fireEvent, render, screen, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App.jsx'
+import { contact } from '@/config/site.js'
 import { services } from '@/data/services.js'
 
 const renderAt = (path) =>
@@ -54,25 +55,24 @@ describe('routing and pages', () => {
   })
 })
 
-describe('contact form', () => {
-  it('says plainly when online submission is not connected', async () => {
+describe('contact page', () => {
+  it('offers email instead of a form', async () => {
     renderAt('/contact')
-    expect(await screen.findByLabelText('Full name')).toBeInTheDocument()
-    expect(screen.getByText(/Online submission isn’t connected yet/)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /Continue in your email app/ })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Reach us directly' })).toBeInTheDocument()
+    const main = screen.getByRole('main')
+    expect(within(main).getByRole('link', { name: /^Email/ })).toHaveAttribute(
+      'href',
+      `mailto:${contact.email}?subject=Project%20inquiry`,
+    )
+    expect(main.querySelector('form')).toBeNull()
   })
 
-  it('shows accessible validation errors when submitted empty', async () => {
-    renderAt('/contact')
-    const button = await screen.findByRole('button', { name: /Continue in your email app/ })
-    fireEvent.click(button)
-    expect(await screen.findByText('Enter your full name.')).toBeInTheDocument()
-    expect(screen.getByLabelText('Full name')).toHaveAttribute('aria-invalid', 'true')
-  })
-
-  it('pre-selects the service from the query string', async () => {
+  it('names the service the visitor came from in the email subject', async () => {
     renderAt('/contact?service=mobile-apps')
-    const select = await screen.findByLabelText('Required service')
-    expect(select).toHaveValue('mobile-apps')
+    const link = await within(screen.getByRole('main')).findByRole('link', { name: /^Email/ })
+    const service = services.find((item) => item.slug === 'mobile-apps')
+    expect(decodeURIComponent(link.getAttribute('href'))).toContain(
+      `Project inquiry: ${service.title}`,
+    )
   })
 })

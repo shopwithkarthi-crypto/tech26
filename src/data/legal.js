@@ -1,4 +1,4 @@
-import { contact, integrations, site } from '../config/site.js'
+import { contact, site } from '../config/site.js'
 
 /**
  * Legal copy describing how this website actually handles data. Have it
@@ -17,11 +17,10 @@ export const privacySections = [
     id: 'information',
     title: 'Information we collect',
     body: [
-      'We collect only the information you choose to send us through the project inquiry form or by email:',
+      `We collect only the information you choose to send us by ${contact.whatsapp ? 'email or WhatsApp' : 'email'}:`,
       [
-        'Your name, company name, email address, phone number and country',
-        'The service, budget range and timeline you select',
-        'The project description and any other details you include',
+        'Your name and the contact details you write from',
+        'Your project description and any other details you include',
       ],
       'This website does not use advertising or analytics cookies. Your light or dark theme preference is stored in your own browser (local storage) and is never sent to us.',
     ],
@@ -30,19 +29,19 @@ export const privacySections = [
     id: 'use',
     title: 'How we use information',
     body: [
-      'We use inquiry details to reply to you, understand your project, prepare proposals and keep a record of our conversations. We do not sell your information or use it for unrelated marketing.',
+      'We use what you send us to reply to you, understand your project, prepare proposals and keep a record of our conversations. We do not sell your information or use it for unrelated marketing.',
     ],
   },
   {
     id: 'sharing',
     title: 'Service providers',
     body: [
-      integrations.contactEndpoint
-        ? 'Inquiry form submissions are delivered through a form-processing or email service acting on our behalf, which stores the data only as needed to deliver it to us.'
-        : 'When the inquiry form is not connected to an online service, it opens your own email app so you can send the inquiry directly.',
-      integrations.turnstileSiteKey
-        ? 'The inquiry form uses Cloudflare Turnstile to block automated spam. Turnstile may process technical information such as your IP address and browser characteristics under Cloudflare’s privacy policy.'
-        : 'We use simple, privacy-friendly checks to reduce automated spam on the inquiry form.',
+      'This website has no forms and does not store messages. Email you send us is delivered and stored by our email provider.',
+      ...(contact.whatsapp
+        ? [
+            'Chats you start through the WhatsApp links are handled by WhatsApp under its own privacy policy.',
+          ]
+        : []),
       'Web fonts are served from this website itself; no third-party font service is used.',
     ],
   },
@@ -50,7 +49,7 @@ export const privacySections = [
     id: 'retention',
     title: 'Retention and security',
     body: [
-      'We keep inquiry information for as long as needed to respond and to manage any resulting engagement, and delete it when it is no longer required. We use reasonable technical and organisational measures to protect it.',
+      'We keep the messages you send us for as long as needed to respond and to manage any resulting engagement, and delete them when they are no longer required. We use reasonable technical and organisational measures to protect them.',
     ],
   },
   {
@@ -101,7 +100,7 @@ export const termsSections = [
     id: 'use',
     title: 'Acceptable use',
     body: [
-      'You agree not to misuse the website, including by attempting to gain unauthorised access, interfering with its operation, or submitting false, unlawful or harmful content through its forms.',
+      'You agree not to misuse the website, including by attempting to gain unauthorised access, interfering with its operation, or sending us false, unlawful or harmful content.',
     ],
   },
   {

@@ -88,7 +88,7 @@ export const pageMeta = {
     path: paths.contact,
     title: title('Contact Us — Start Your Project'),
     description:
-      'Tell us about your project. Share your goals, budget and timeline and the Tech26 team will get back to you.',
+      'Tell the Tech26 team about your project. Share your goals and timeline, and we will reply with clear next steps.',
     priority: 0.9,
   },
   privacy: {

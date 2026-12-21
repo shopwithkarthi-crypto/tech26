@@ -7,6 +7,8 @@ import AlphabetRail from './AlphabetRail.jsx'
 import ErrorBoundary from '@/components/common/ErrorBoundary.jsx'
 import PageLoader from '@/components/common/PageLoader.jsx'
 import ScrollManager from '@/components/common/ScrollManager.jsx'
+import WhatsAppButton from '@/components/common/WhatsAppButton.jsx'
+import { whatsappUrl } from '@/config/site.js'
 import { useScrollTo } from '@/hooks/useLenis.js'
 import { useMediaQuery } from '@/hooks/useMediaQuery.js'
 import { requestScrollRefresh } from '@/utils/scrollRefresh.js'
@@ -62,32 +64,36 @@ export default function RootLayout() {
       <Header />
       <AlphabetRail />
 
-      <main id="main" tabIndex={-1} className="outline-none">
-        <AnimatePresence
-          mode="wait"
-          initial={false}
-          onExitComplete={() => scrollTo(0, { immediate: true })}
-        >
-          <motion.div
-            key={pathname}
-            initial={{ opacity: 0, y: reducedMotion ? 0 : 28 }}
-            animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: easing.outExpo } }}
-            exit={{
-              opacity: 0,
-              y: reducedMotion ? 0 : -18,
-              transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] },
-            }}
-            onAnimationComplete={() => requestScrollRefresh()}
+      {/* The WhatsApp button sticks to the bottom of the screen within this wrapper. */}
+      <div>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <AnimatePresence
+            mode="wait"
+            initial={false}
+            onExitComplete={() => scrollTo(0, { immediate: true })}
           >
-            <ErrorBoundary>
-              <Suspense fallback={<PageLoader />}>
-                <FrozenOutlet />
-              </Suspense>
-            </ErrorBoundary>
-            <ScrollManager />
-          </motion.div>
-        </AnimatePresence>
-      </main>
+            <motion.div
+              key={pathname}
+              initial={{ opacity: 0, y: reducedMotion ? 0 : 28 }}
+              animate={{ opacity: 1, y: 0, transition: { duration: 0.7, ease: easing.outExpo } }}
+              exit={{
+                opacity: 0,
+                y: reducedMotion ? 0 : -18,
+                transition: { duration: 0.32, ease: [0.7, 0, 0.84, 0] },
+              }}
+              onAnimationComplete={() => requestScrollRefresh()}
+            >
+              <ErrorBoundary>
+                <Suspense fallback={<PageLoader />}>
+                  <FrozenOutlet />
+                </Suspense>
+              </ErrorBoundary>
+              <ScrollManager />
+            </motion.div>
+          </AnimatePresence>
+        </main>
+        {whatsappUrl ? <WhatsAppButton /> : null}
+      </div>
 
       <Footer />
 

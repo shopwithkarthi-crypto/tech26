@@ -11,8 +11,10 @@ import {
 import SplitText from '@/components/animations/SplitText.jsx'
 import Button from '@/components/ui/Button.jsx'
 import HeroVisual from '@/components/three/HeroVisual.jsx'
+import { whatsappUrl } from '@/config/site.js'
 import { paths } from '@/routes/paths.js'
 import { easing } from '@/config/theme.js'
+import { cn } from '@/utils/cn.js'
 
 export default function HeroSection() {
   const sectionRef = useRef(null)
@@ -111,7 +113,11 @@ function ScrollIndicator() {
   return (
     <div
       aria-hidden="true"
-      className="absolute bottom-8 right-[clamp(1.25rem,4.2vw,3.75rem)] flex flex-col items-center gap-3"
+      className={cn(
+        'absolute bottom-8 flex flex-col items-center gap-3 max-[359px]:hidden',
+        // Sits beside the floating WhatsApp button when there is one.
+        whatsappUrl ? 'right-20 lg:right-28' : 'right-[clamp(1.25rem,4.2vw,3.75rem)]',
+      )}
     >
       <span className="font-mono text-[11px] text-muted [writing-mode:vertical-rl]">
         Scroll to explore

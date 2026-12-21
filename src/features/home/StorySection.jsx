@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import SplitText from '@/components/animations/SplitText.jsx'
+import { whatsappUrl } from '@/config/site.js'
 import { alphabet, brandLetters, storyLines } from '@/data/alphabet.js'
 import { useMediaQuery } from '@/hooks/useMediaQuery.js'
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion.js'
@@ -214,7 +215,11 @@ function StoryPinned() {
 
             <div
               data-progress-wrap
-              className="mt-[1svh] flex items-center gap-3 font-mono text-xs text-muted lg:mt-0"
+              className={cn(
+                'mt-[1svh] flex items-center gap-3 font-mono text-xs text-muted lg:mt-0',
+                // Leaves the corner to the floating WhatsApp button on small screens.
+                whatsappUrl && 'max-lg:pr-14',
+              )}
             >
               <span>A</span>
               <span className="relative h-px flex-1 bg-line">

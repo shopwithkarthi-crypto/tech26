@@ -1,5 +1,6 @@
 import SplitText from '@/components/animations/SplitText.jsx'
 import Button from '@/components/ui/Button.jsx'
+import { contact, whatsappUrl } from '@/config/site.js'
 import { paths } from '@/routes/paths.js'
 
 const TICKS = Array.from({ length: 26 }, (_, index) => index)
@@ -53,8 +54,13 @@ export default function ClosingCTA({
           <Button to={paths.contact} size="lg" arrow magnetic>
             Let’s build together
           </Button>
-          <Button to={`${paths.contact}#reach-us`} size="lg" variant="secondary" magnetic>
-            Contact our team
+          <Button
+            href={whatsappUrl || `mailto:${contact.email}`}
+            size="lg"
+            variant="secondary"
+            magnetic
+          >
+            {whatsappUrl ? 'Chat on WhatsApp' : 'Email our team'}
           </Button>
         </div>
       </div>

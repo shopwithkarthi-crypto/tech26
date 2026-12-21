@@ -44,9 +44,11 @@ export const contact = {
   address: read('VITE_CONTACT_ADDRESS'),
 }
 
-export const whatsappUrl = contact.whatsapp
-  ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}`
-  : ''
+/** A WhatsApp chat link with the message filled in, or '' when no number is set. */
+export const whatsappLink = (message = contact.whatsappMessage) =>
+  contact.whatsapp ? `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}` : ''
+
+export const whatsappUrl = whatsappLink()
 
 export const phoneHref = contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, '')}` : ''
 
@@ -58,11 +60,6 @@ export const socials = [
   { id: 'github', label: 'GitHub', url: read('VITE_SOCIAL_GITHUB') },
   { id: 'youtube', label: 'YouTube', url: read('VITE_SOCIAL_YOUTUBE') },
 ].filter((profile) => profile.url)
-
-export const integrations = {
-  contactEndpoint: read('VITE_CONTACT_ENDPOINT'),
-  turnstileSiteKey: read('VITE_TURNSTILE_SITE_KEY'),
-}
 
 export const legal = {
   lastUpdated: read('VITE_LEGAL_LAST_UPDATED'),
