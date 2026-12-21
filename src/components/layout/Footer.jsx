@@ -2,13 +2,12 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { ArrowUpIcon } from 'lucide-react'
-import Logo from '@/components/common/Logo.jsx'
+import Logo, { LogoOutline } from '@/components/common/Logo.jsx'
 import Button from '@/components/ui/Button.jsx'
 import { footerNav } from '@/data/navigation.js'
 import { contact, phoneHref, site, socials, whatsappUrl } from '@/config/site.js'
 import { useScrollTo } from '@/hooks/useLenis.js'
 import { paths } from '@/routes/paths.js'
-import { cn } from '@/utils/cn.js'
 
 function FooterColumn({ title, children, className }) {
   return (
@@ -148,19 +147,15 @@ export default function Footer() {
       <div
         ref={wordmarkRef}
         aria-hidden="true"
-        className="relative select-none overflow-hidden px-[2vw] pb-[0.5vw]"
+        className="select-none px-[clamp(1.25rem,4.2vw,3.75rem)] pb-[3.5vw] pt-[1vw]"
       >
-        <p className={cn(wordmarkClass, 'text-outline')}>TECH26</p>
-        <motion.p
-          style={{ clipPath }}
-          className={cn(wordmarkClass, 'text-gradient absolute inset-x-[2vw] top-0')}
-        >
-          TECH26
-        </motion.p>
+        <div className="relative mx-auto max-w-[110rem]">
+          <LogoOutline className="w-full" />
+          <motion.div style={{ clipPath }} className="absolute inset-0">
+            <Logo className="w-full" />
+          </motion.div>
+        </div>
       </div>
     </footer>
   )
 }
-
-const wordmarkClass =
-  'whitespace-nowrap text-center font-display text-[clamp(4.5rem,22.4vw,25rem)] font-bold leading-[0.8] tracking-[-0.065em] py-[0.07em]'
