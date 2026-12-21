@@ -98,6 +98,9 @@
   --c-accent: #4388ff;
   --c-danger: #f87171;
   --c-glow: rgb(67 136 255 / 0.18);
+  --c-logo-blue: #2f55ff;
+  --c-logo-violet: #7c52ff;
+  --c-logo-ink: #f8fafc;
   color-scheme: dark;
 }
 
@@ -113,6 +116,9 @@
   --c-accent: #2563eb;
   --c-danger: #dc2626;
   --c-glow: rgb(37 99 235 / 0.12);
+  --c-logo-blue: #0023f7;
+  --c-logo-violet: #6433fb;
+  --c-logo-ink: #010c38;
   color-scheme: light;
 }
 

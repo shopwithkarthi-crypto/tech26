@@ -92,7 +92,7 @@ export default function Header() {
             solid ? 'border-line bg-bg/80 backdrop-blur-xl' : 'border-transparent bg-transparent',
           )}
         >
-          <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
+          <div className="shell flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
             <Link to={paths.home} aria-label="Tech26 — home" className="rounded-lg">
               <Logo />
             </Link>
@@ -153,7 +153,7 @@ export default function Header() {
 
             <div className="flex items-center gap-2">
               <ThemeToggle />
-              <Button to={paths.contact} size="sm" className="hidden sm:inline-flex">
+              <Button to={paths.contact} size="sm" className="max-[359px]:hidden">
                 Let’s talk
               </Button>
               <button
