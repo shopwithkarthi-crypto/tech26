@@ -47,7 +47,9 @@ export default function SplitText({
       <span aria-hidden="true">
         {words.map((word, wordIndex) => (
           <span key={`${word}-${wordIndex}`}>
-            <span className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-top">
+            {/* Padding widens the mask for descenders and for the last letter, which
+                negative tracking pulls past the box; the margins cancel it out. */}
+            <span className="-mb-[0.14em] -mr-[0.08em] inline-block overflow-hidden pb-[0.14em] pr-[0.08em] align-top">
               {by === 'char' ? (
                 word.split('').map((char, charIndex) => (
                   <motion.span key={charIndex} className="inline-block" variants={piece}>
