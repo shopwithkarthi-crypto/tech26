@@ -102,6 +102,7 @@ Content is kept out of components so it can be edited in one place:
 | `src/data/industries.js`   | Industries, challenges and solutions                          |
 | `src/data/technologies.js` | The technology stack by layer                                 |
 | `src/data/process.js`      | The seven delivery stages                                     |
+| `src/data/clients.js`      | Client names, industries and locations for the home page      |
 | `src/data/caseStudies.js`  | Demo case studies (`isDemo: true`)                            |
 | `src/data/articles.js`     | Insights articles and categories                              |
 | `src/data/company.js`      | About story, values, careers areas, hiring steps and openings |

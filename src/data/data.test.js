@@ -5,6 +5,7 @@ import { industries } from './industries.js'
 import { caseStudies } from './caseStudies.js'
 import { articleCategories, articles } from './articles.js'
 import { products } from './products.js'
+import { clients } from './clients.js'
 import { allTechnologies } from './technologies.js'
 import { allRoutes } from '../config/seo.js'
 
@@ -44,6 +45,15 @@ describe('content integrity', () => {
 
   it('labels every case study as a demo until real client work is added', () => {
     caseStudies.forEach((study) => expect(study.isDemo).toBe(true))
+  })
+
+  it('names each client once, with an industry and a location', () => {
+    expect(new Set(clients.map((client) => client.name)).size).toBe(clients.length)
+    clients.forEach((client) => {
+      expect(client.name.trim()).not.toBe('')
+      expect(client.industry.trim()).not.toBe('')
+      expect(client.location.trim()).not.toBe('')
+    })
   })
 
   it('assigns every article to a known category', () => {

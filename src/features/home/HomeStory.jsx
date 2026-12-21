@@ -8,6 +8,7 @@ import ProductsShowcase from './ProductsShowcase.jsx'
 import IndustriesSection from './IndustriesSection.jsx'
 import TechStackSection from './TechStackSection.jsx'
 import WhySection from './WhySection.jsx'
+import ClientsSection from './ClientsSection.jsx'
 import PortfolioSection from './PortfolioSection.jsx'
 import InsightsSection from './InsightsSection.jsx'
 
@@ -34,6 +35,9 @@ export default function HomeStory() {
       </DeferredMount>
       <DeferredMount>
         <WhySection />
+      </DeferredMount>
+      <DeferredMount>
+        <ClientsSection />
       </DeferredMount>
       <DeferredMount>
         <PortfolioSection />
