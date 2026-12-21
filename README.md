@@ -152,7 +152,8 @@ scripts/
 
 Tokens live in [`src/styles/index.css`](src/styles/index.css) (`@theme`). Semantic colours
 (`bg`, `surface`, `fg`, `muted`, `line`, `accent`) switch with `data-theme` on `<html>`, so one set
-of utilities serves both themes. The fluid type scale (`text-mega`, `text-display`, `text-h1` …
+of utilities serves both themes. Dark is the default for everyone, whatever their device setting;
+the toggle saves a visitor's own choice. The fluid type scale (`text-mega`, `text-display`, `text-h1` …
 `text-lead`) uses `clamp()`. JavaScript consumers (WebGL) read `src/config/theme.js`.
 
 Typefaces: **Sora** (display), **Manrope** (body), **JetBrains Mono** (alphabet indices and stage

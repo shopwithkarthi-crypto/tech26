@@ -16,16 +16,11 @@
     />
     <!--seo:end-->
     <script>
-      // Apply the saved theme before first paint to avoid a flash of the wrong theme.
+      // Dark is the default. A visitor's own choice of theme is applied before first
+      // paint to avoid a flash of the wrong one.
       ;(function () {
         try {
-          var saved = localStorage.getItem('tech26-theme')
-          var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark'
+          var theme = localStorage.getItem('tech26-theme') === 'light' ? 'light' : 'dark'
           document.documentElement.dataset.theme = theme
           var meta = document.querySelector('meta[name="theme-color"]')
           if (meta) meta.setAttribute('content', theme === 'light' ? '#FFFFFF' : '#08090D')
