@@ -7,6 +7,8 @@ import Button from '@/components/ui/Button.jsx'
 import ThemeToggle from '@/components/ui/ThemeToggle.jsx'
 import { mainNav } from '@/data/navigation.js'
 import { servicesByGroup } from '@/data/services.js'
+import { productIndex as products, productStyle } from '@/data/productIndex.js'
+import { ProductMark } from '@/components/products/ProductLogo.jsx'
 import { contact } from '@/config/site.js'
 import { useLenis } from '@/hooks/useLenis.js'
 import { paths } from '@/routes/paths.js'
@@ -19,7 +21,8 @@ const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1
 export default function MobileMenu({ open, onClose, returnFocusRef }) {
   const dialogRef = useRef(null)
   const lenis = useLenis()
-  const [servicesOpen, setServicesOpen] = useState(false)
+  // The expanded submenu: 'services', 'products' or null. One at a time.
+  const [expanded, setExpanded] = useState(null)
 
   useEffect(() => {
     if (!open) return undefined
@@ -59,7 +62,7 @@ export default function MobileMenu({ open, onClose, returnFocusRef }) {
   }
 
   return (
-    <AnimatePresence onExitComplete={() => setServicesOpen(false)}>
+    <AnimatePresence onExitComplete={() => setExpanded(null)}>
       {open ? (
         <motion.div
           ref={dialogRef}
@@ -107,20 +110,62 @@ export default function MobileMenu({ open, onClose, returnFocusRef }) {
                     <>
                       <button
                         type="button"
-                        onClick={() => setServicesOpen((value) => !value)}
-                        aria-expanded={servicesOpen}
-                        aria-controls="mobile-services"
+                        onClick={() =>
+                          setExpanded((value) => (value === item.mega ? null : item.mega))
+                        }
+                        aria-expanded={expanded === item.mega}
+                        aria-controls={`mobile-${item.mega}`}
                         className="flex w-full items-center justify-between py-4 text-left font-display text-[2rem] font-semibold tracking-[-0.03em]"
                       >
                         {item.label}
-                        {servicesOpen ? (
+                        {expanded === item.mega ? (
                           <MinusIcon aria-hidden="true" className="size-5 text-muted" />
                         ) : (
                           <PlusIcon aria-hidden="true" className="size-5 text-muted" />
                         )}
                       </button>
                       <AnimatePresence initial={false}>
-                        {servicesOpen ? (
+                        {expanded === 'products' && item.mega === 'products' ? (
+                          <motion.div
+                            id="mobile-products"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: 'auto', opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                            transition={{ duration: 0.4, ease: easing.outExpo }}
+                            className="overflow-hidden"
+                          >
+                            <ul className="space-y-1 pb-6">
+                              {products.map((product) => (
+                                <li key={product.slug}>
+                                  <Link
+                                    to={paths.product(product.slug)}
+                                    onClick={onClose}
+                                    className="product-scope flex items-center gap-3 rounded-xl py-2"
+                                    style={productStyle(product)}
+                                  >
+                                    <ProductMark product={product} className="size-9" />
+                                    <span className="min-w-0">
+                                      <span className="block text-base font-medium leading-tight">
+                                        {product.name}
+                                      </span>
+                                      <span className="block text-sm text-muted">
+                                        {product.shortCategory}
+                                      </span>
+                                    </span>
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                            <Link
+                              to={paths.products}
+                              onClick={onClose}
+                              className="mb-6 inline-block text-sm font-medium text-accent"
+                            >
+                              View all products
+                            </Link>
+                          </motion.div>
+                        ) : null}
+                        {expanded === 'services' && item.mega === 'services' ? (
                           <motion.div
                             id="mobile-services"
                             initial={{ height: 0, opacity: 0 }}

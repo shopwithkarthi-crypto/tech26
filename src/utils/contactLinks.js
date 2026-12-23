@@ -1,5 +1,5 @@
 import { contact, whatsappLink } from '@/config/site.js'
-import { products } from '@/data/products.js'
+import { productIndex } from '@/data/productIndex.js'
 import { services } from '@/data/services.js'
 
 /**
@@ -8,7 +8,7 @@ import { services } from '@/data/services.js'
  */
 export function topicFrom(searchParams) {
   const find = (items, key) => items.find((item) => item.slug === searchParams.get(key))
-  return find(services, 'service')?.title ?? find(products, 'product')?.name ?? ''
+  return find(services, 'service')?.title ?? find(productIndex, 'product')?.name ?? ''
 }
 
 /** Email and WhatsApp links that already say what the message is about. */

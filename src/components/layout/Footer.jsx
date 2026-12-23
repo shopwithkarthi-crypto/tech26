@@ -54,69 +54,91 @@ export default function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line">
-      <div className="shell grid gap-12 pb-14 pt-20 sm:grid-cols-2 lg:grid-cols-12">
-        <div className="sm:col-span-2 lg:col-span-4">
-          <Logo />
-          <p className="mt-6 font-display text-[1.7rem] font-semibold tracking-[-0.035em]">
-            {site.tagline}
-          </p>
-          <p className="mt-3 max-w-[36ch] text-sm text-muted">{site.shortDescription}</p>
-          <Button to={paths.contact} size="sm" arrow className="mt-8">
-            Start your project
-          </Button>
+      <div className="shell pb-14 pt-20">
+        <div className="flex flex-col gap-10 border-b border-line pb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Logo />
+            <p className="mt-6 font-display text-[1.7rem] font-semibold tracking-[-0.035em]">
+              {site.tagline}
+            </p>
+            <p className="mt-3 max-w-[40ch] text-sm text-muted">{site.shortDescription}</p>
+          </div>
+          <div className="flex flex-col items-start gap-5 lg:items-end">
+            <p className="text-lg font-medium text-fg lg:text-right">{site.positioning}</p>
+            <div className="flex flex-wrap gap-3">
+              <Button to={paths.contact} size="sm" arrow>
+                Start your project
+              </Button>
+              <Button to={paths.products} size="sm" variant="secondary">
+                Explore products
+              </Button>
+            </div>
+          </div>
         </div>
 
-        <FooterColumn title="Company" className="lg:col-span-2">
-          {footerNav.company.map((link) => (
-            <li key={link.to}>
-              <FooterLink to={link.to}>{link.label}</FooterLink>
-            </li>
-          ))}
-        </FooterColumn>
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 pt-14 md:grid-cols-3 lg:grid-cols-5">
+          <FooterColumn title="Products">
+            {footerNav.products.map((link) => (
+              <li key={link.to}>
+                <FooterLink to={link.to}>{link.label}</FooterLink>
+              </li>
+            ))}
+          </FooterColumn>
 
-        <FooterColumn title="Services" className="lg:col-span-2">
-          {footerNav.services.map((link) => (
-            <li key={link.to}>
-              <FooterLink to={link.to}>{link.label}</FooterLink>
-            </li>
-          ))}
-        </FooterColumn>
+          <FooterColumn title="Services">
+            {footerNav.services.map((link) => (
+              <li key={link.to}>
+                <FooterLink to={link.to}>{link.label}</FooterLink>
+              </li>
+            ))}
+          </FooterColumn>
 
-        <FooterColumn title="Industries" className="lg:col-span-2">
-          {footerNav.industries.map((link) => (
-            <li key={link.to}>
-              <FooterLink to={link.to}>{link.label}</FooterLink>
-            </li>
-          ))}
-        </FooterColumn>
+          <FooterColumn title="Industries">
+            {footerNav.industries.map((link) => (
+              <li key={link.to}>
+                <FooterLink to={link.to}>{link.label}</FooterLink>
+              </li>
+            ))}
+          </FooterColumn>
 
-        <FooterColumn title="Contact" className="lg:col-span-2">
-          <li>
-            <FooterLink href={`mailto:${contact.email}`}>{contact.email}</FooterLink>
-          </li>
-          {contact.phone ? (
+          <FooterColumn title="Company">
+            {footerNav.company.map((link) => (
+              <li key={link.to}>
+                <FooterLink to={link.to}>{link.label}</FooterLink>
+              </li>
+            ))}
+          </FooterColumn>
+
+          <FooterColumn title="Contact" className="col-span-2 md:col-span-1">
             <li>
-              <FooterLink href={phoneHref}>{contact.phone}</FooterLink>
+              <FooterLink href={`mailto:${contact.email}`}>
+                <span className="[overflow-wrap:anywhere]">{contact.email}</span>
+              </FooterLink>
             </li>
-          ) : null}
-          {whatsappUrl ? (
-            <li>
-              <FooterLink href={whatsappUrl}>WhatsApp</FooterLink>
-            </li>
-          ) : null}
-          <li>{contact.address || contact.location}</li>
-          {socials.length ? (
-            <li className="pt-3">
-              <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Social media">
-                {socials.map((profile) => (
-                  <li key={profile.id}>
-                    <FooterLink href={profile.url}>{profile.label}</FooterLink>
-                  </li>
-                ))}
-              </ul>
-            </li>
-          ) : null}
-        </FooterColumn>
+            {contact.phone ? (
+              <li>
+                <FooterLink href={phoneHref}>{contact.phone}</FooterLink>
+              </li>
+            ) : null}
+            {whatsappUrl ? (
+              <li>
+                <FooterLink href={whatsappUrl}>WhatsApp</FooterLink>
+              </li>
+            ) : null}
+            <li>{contact.address || contact.location}</li>
+            {socials.length ? (
+              <li className="pt-3">
+                <ul className="flex flex-wrap gap-x-4 gap-y-2" aria-label="Social media">
+                  {socials.map((profile) => (
+                    <li key={profile.id}>
+                      <FooterLink href={profile.url}>{profile.label}</FooterLink>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : null}
+          </FooterColumn>
+        </div>
       </div>
 
       <div className="shell flex flex-col gap-6 border-t border-line py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">

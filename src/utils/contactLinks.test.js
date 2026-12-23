@@ -9,9 +9,10 @@ describe('contact links', () => {
   beforeEach(() => vi.resetModules())
   afterEach(() => vi.unstubAllEnvs())
 
-  it('has no WhatsApp link until a number is configured', async () => {
+  it('uses the Tech26 WhatsApp number unless another is configured', async () => {
     const { contactLinks } = await load('')
-    expect(contactLinks('Anything').whatsapp).toBe('')
+    const url = new URL(contactLinks('Anything').whatsapp)
+    expect(url.origin + url.pathname).toBe('https://wa.me/919080895147')
   })
 
   it('opens a chat with the number in digits and the topic filled in', async () => {
@@ -23,9 +24,7 @@ describe('contact links', () => {
 
   it('finds the topic from a service or product, and ignores unknown ones', async () => {
     const { topicFrom } = await load('')
-    expect(topicFrom(new URLSearchParams('product=finance-accounting'))).toBe(
-      'Finance & Accounting Software',
-    )
+    expect(topicFrom(new URLSearchParams('product=books26'))).toBe('Books26')
     expect(topicFrom(new URLSearchParams('service=nope'))).toBe('')
   })
 })

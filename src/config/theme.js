@@ -13,7 +13,7 @@ export const palette = {
     bg: '#FFFFFF',
     surface: '#F5F7FA',
     fg: '#0F172A',
-    muted: '#64748B',
+    muted: '#5C6B80',
   },
   primary: '#2563EB',
   electric: '#4388FF',

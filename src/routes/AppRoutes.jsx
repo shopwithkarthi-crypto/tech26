@@ -9,6 +9,7 @@ const AboutPage = lazy(() => import('@/pages/AboutPage.jsx'))
 const ServicesPage = lazy(() => import('@/pages/ServicesPage.jsx'))
 const ServiceDetailPage = lazy(() => import('@/pages/ServiceDetailPage.jsx'))
 const ProductsPage = lazy(() => import('@/pages/ProductsPage.jsx'))
+const ProductDetailPage = lazy(() => import('@/pages/ProductDetailPage.jsx'))
 const IndustriesPage = lazy(() => import('@/pages/IndustriesPage.jsx'))
 const PortfolioPage = lazy(() => import('@/pages/PortfolioPage.jsx'))
 const CaseStudyPage = lazy(() => import('@/pages/CaseStudyPage.jsx'))
@@ -30,6 +31,7 @@ export default function AppRoutes() {
         <Route path="services" element={<ServicesPage />} />
         <Route path="services/:slug" element={<ServiceDetailPage />} />
         <Route path="products" element={<ProductsPage />} />
+        <Route path="products/:slug" element={<ProductDetailPage />} />
         <Route path="industries" element={<IndustriesPage />} />
         <Route path="portfolio" element={<PortfolioPage />} />
         <Route path="portfolio/:slug" element={<CaseStudyPage />} />

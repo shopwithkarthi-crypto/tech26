@@ -20,11 +20,13 @@ export const site = {
   shortDescription:
     'Software, applications, AI, cloud and complete digital solutions — engineered for the future.',
   description:
-    'Tech26 is an Indian technology company building software, web and mobile applications, AI automation and cloud solutions for businesses worldwide. From A to Z — everything technology.',
-  url: read('VITE_SITE_URL', 'https://tech26.example').replace(/\/+$/, ''),
+    'Tech26 is a technology company based in Bengaluru, India, building software products, web and mobile applications, AI automation and cloud solutions for businesses worldwide. From A to Z — everything technology.',
+  positioning: 'Based in Bengaluru. Serving Globally.',
+  url: read('VITE_SITE_URL', 'https://tech26-two.vercel.app').replace(/\/+$/, ''),
   locale: 'en_IN',
   language: 'en',
   country: 'India',
+  founder: { name: 'Karthikeyan J', role: 'Founder & CEO' },
   ogImage: '/og-image.png',
   ogImageAlt: 'Tech26 — Everything Technology. Software, applications, AI and cloud from A to Z.',
   ogImageSize: { width: 1200, height: 630 },
@@ -37,10 +39,12 @@ export const site = {
 export const contact = {
   email: read('VITE_CONTACT_EMAIL', 'karthiknstr@gmail.com'),
   careersEmail: read('VITE_CAREERS_EMAIL', read('VITE_CONTACT_EMAIL', 'karthiknstr@gmail.com')),
-  phone: read('VITE_CONTACT_PHONE'),
-  whatsapp: read('VITE_WHATSAPP_NUMBER').replace(/\D/g, ''),
+  phone: read('VITE_CONTACT_PHONE', '+91 90808 95147'),
+  whatsapp: read('VITE_WHATSAPP_NUMBER', '+91 90808 95147').replace(/\D/g, ''),
   whatsappMessage: 'Hi Tech26, I would like to discuss a project.',
-  location: read('VITE_CONTACT_LOCATION', 'India'),
+  city: 'Bengaluru',
+  region: 'Karnataka',
+  location: read('VITE_CONTACT_LOCATION', 'Bengaluru, India'),
   address: read('VITE_CONTACT_ADDRESS'),
 }
 

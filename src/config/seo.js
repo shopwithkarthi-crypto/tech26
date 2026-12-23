@@ -1,22 +1,23 @@
 /**
  * Page metadata for every route. Pages render it through <Seo />, and the
- * post-build script uses `allRoutes()` to write per-route HTML heads,
- * sitemap.xml and robots.txt — so both always agree.
+ * post-build script uses `allRoutes()` (sitemap.js) to write per-route HTML
+ * heads, sitemap.xml and robots.txt — so both always agree. Product pages
+ * have their own module, productSeo.js, so the full product catalogue loads
+ * only with them.
  */
 import { site } from './site.js'
 import { paths } from '../routes/paths.js'
-import { services } from '../data/services.js'
-import { caseStudies } from '../data/caseStudies.js'
-import { articles } from '../data/articles.js'
+import { productIndex } from '../data/productIndex.js'
 import {
   articleSchema,
   breadcrumbSchema,
   organizationSchema,
+  productListSchema,
   serviceSchema,
   websiteSchema,
 } from '../utils/structuredData.js'
 
-const title = (text) => `${text} | ${site.name}`
+export const title = (text) => `${text} | ${site.name}`
 
 export const pageMeta = {
   home: {
@@ -44,10 +45,20 @@ export const pageMeta = {
   },
   products: {
     path: paths.products,
-    title: title('Products — Planned Software Offerings'),
+    title: title('Products — Business Software and Website Solutions'),
     description:
-      'Planned Tech26 products for finance and accounting, jewellery retail, ERP, freight and logistics, business automation, AI assistants and SaaS.',
-    priority: 0.7,
+      'Jewel26, Core26, Stay26, Books26, Trade26, Web26 and POS26: Tech26 software for jewellery, manufacturing, PGs, accounting, FMCG, retail and websites.',
+    image: '/og/products.png',
+    imageAlt: `The Tech26 products: ${productIndex.map((product) => product.name).join(', ')}`,
+    imageSize: { width: 1200, height: 630 },
+    jsonLd: [
+      productListSchema(productIndex, paths.product),
+      breadcrumbSchema([
+        { label: 'Home', to: paths.home },
+        { label: 'Products', to: paths.products },
+      ]),
+    ],
+    priority: 0.9,
   },
   industries: {
     path: paths.industries,
@@ -149,17 +160,4 @@ export function articleMeta(article) {
     jsonLd: [articleSchema(article, path)],
     priority: 0.6,
   }
-}
-
-/** Every indexable route, used for sitemap.xml and prerendered heads. */
-export function allRoutes() {
-  const staticRoutes = Object.entries(pageMeta)
-    .filter(([key]) => key !== 'notFound')
-    .map(([, meta]) => meta)
-  return [
-    ...staticRoutes,
-    ...services.map(serviceMeta),
-    ...caseStudies.map(caseStudyMeta),
-    ...articles.map(articleMeta),
-  ]
 }

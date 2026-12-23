@@ -9,6 +9,9 @@ const base =
 const variants = {
   primary:
     'bg-primary text-white shadow-[0_0_0_1px_rgb(67_136_255/0.35),0_14px_40px_-14px_rgb(37_99_235/0.75)] hover:bg-electric',
+  // The product's accent, inside a `.product-scope` (blue elsewhere).
+  product:
+    'bg-product text-on-product shadow-[0_14px_40px_-18px_var(--p-accent)] hover:brightness-110 transition-[filter,box-shadow]',
   secondary: 'border border-line-strong text-fg hover:border-fg/50 hover:bg-fg/5',
   inverse: 'bg-fg text-bg hover:bg-fg/85',
   ghost: 'text-fg underline-offset-4 hover:text-accent',

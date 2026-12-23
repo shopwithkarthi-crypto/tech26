@@ -37,6 +37,8 @@ export default function Seo({
   path = '/',
   type = 'website',
   image,
+  imageAlt,
+  imageSize,
   noindex = false,
   jsonLd,
 }) {
@@ -55,11 +57,13 @@ export default function Seo({
     upsertMeta('property', 'og:description', description)
     upsertMeta('property', 'og:url', url)
     upsertMeta('property', 'og:image', imageUrl)
-    // Dimensions and alt text are known only for the default share image.
-    upsertMeta('property', 'og:image:width', image ? '' : String(site.ogImageSize.width))
-    upsertMeta('property', 'og:image:height', image ? '' : String(site.ogImageSize.height))
-    upsertMeta('property', 'og:image:alt', image ? '' : site.ogImageAlt)
-    upsertMeta('name', 'twitter:image:alt', image ? '' : site.ogImageAlt)
+    // A page's own share image brings its own size and alt text, if known.
+    const size = image ? imageSize : site.ogImageSize
+    const alt = image ? imageAlt : site.ogImageAlt
+    upsertMeta('property', 'og:image:width', size ? String(size.width) : '')
+    upsertMeta('property', 'og:image:height', size ? String(size.height) : '')
+    upsertMeta('property', 'og:image:alt', alt)
+    upsertMeta('name', 'twitter:image:alt', alt)
     upsertMeta('property', 'og:locale', site.locale)
     upsertMeta('name', 'twitter:card', 'summary_large_image')
     upsertMeta('name', 'twitter:title', title)
@@ -79,7 +83,7 @@ export default function Seo({
     } else {
       script?.remove()
     }
-  }, [title, description, path, type, image, noindex, structuredData])
+  }, [title, description, path, type, image, imageAlt, imageSize, noindex, structuredData])
 
   return null
 }

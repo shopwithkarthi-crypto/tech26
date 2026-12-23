@@ -6,6 +6,8 @@ import Logo from '@/components/common/Logo.jsx'
 import Button from '@/components/ui/Button.jsx'
 import ThemeToggle from '@/components/ui/ThemeToggle.jsx'
 import ServicesMegaMenu from './ServicesMegaMenu.jsx'
+import ProductsMegaMenu from './ProductsMegaMenu.jsx'
+import { menuItems } from './menuItems.js'
 import MobileMenu from './MobileMenu.jsx'
 import { mainNav } from '@/data/navigation.js'
 import { paths } from '@/routes/paths.js'
@@ -28,17 +30,20 @@ export default function Header() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
-  const [megaOpen, setMegaOpen] = useState(false)
+  // Which desktop mega menu is open: 'services', 'products' or null.
+  const [openMenu, setOpenMenu] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [lastPath, setLastPath] = useState(pathname)
-  const triggerRef = useRef(null)
+  const servicesTriggerRef = useRef(null)
+  const productsTriggerRef = useRef(null)
   const menuButtonRef = useRef(null)
   const closeTimer = useRef(0)
+  const megaOpen = openMenu !== null
 
   // Close menus whenever the route changes.
   if (lastPath !== pathname) {
     setLastPath(pathname)
-    setMegaOpen(false)
+    setOpenMenu(null)
     setMobileOpen(false)
   }
 
@@ -65,17 +70,43 @@ export default function Header() {
     }
   }, [])
 
-  const closeMega = useCallback(() => setMegaOpen(false), [])
-  const openMega = () => {
+  const closeMega = useCallback(() => setOpenMenu(null), [])
+  const openMega = (name) => () => {
     window.clearTimeout(closeTimer.current)
-    setMegaOpen(true)
+    setOpenMenu(name)
   }
   const scheduleCloseMega = () => {
     window.clearTimeout(closeTimer.current)
-    closeTimer.current = window.setTimeout(() => setMegaOpen(false), 160)
+    closeTimer.current = window.setTimeout(() => setOpenMenu(null), 160)
+  }
+  const focusFirstItem = (name) =>
+    window.setTimeout(() => menuItems(document.getElementById(`${name}-menu`))[0]?.focus(), 0)
+
+  const menus = {
+    services: { ref: servicesTriggerRef, active: pathname.startsWith(paths.services) },
+    products: { ref: productsTriggerRef, active: pathname.startsWith(paths.products) },
   }
 
-  const servicesActive = pathname.startsWith(paths.services)
+  // Keyboard: ArrowDown opens the menu and enters it; Tab from an open
+  // trigger enters it too, since the panel comes later in the page.
+  const onTriggerKeyDown = (name) => (event) => {
+    if (
+      event.key === 'ArrowDown' ||
+      (event.key === 'Tab' && !event.shiftKey && openMenu === name)
+    ) {
+      event.preventDefault()
+      window.clearTimeout(closeTimer.current)
+      setOpenMenu(name)
+      focusFirstItem(name)
+    }
+  }
+  const onTriggerBlur = (name) => (event) => {
+    const panel = document.getElementById(`${name}-menu`)
+    if (openMenu === name && !panel?.contains(event.relatedTarget) && event.relatedTarget) {
+      setOpenMenu(null)
+    }
+  }
+
   const solid = scrolled || megaOpen
 
   return (
@@ -103,19 +134,25 @@ export default function Header() {
                   item.mega ? (
                     <li
                       key={item.label}
-                      onPointerEnter={openMega}
+                      onPointerEnter={openMega(item.mega)}
                       onPointerLeave={scheduleCloseMega}
                     >
                       <button
-                        ref={triggerRef}
+                        ref={menus[item.mega].ref}
                         type="button"
-                        aria-expanded={megaOpen}
-                        aria-controls="services-menu"
-                        onClick={() => setMegaOpen((open) => !open)}
+                        aria-expanded={openMenu === item.mega}
+                        aria-controls={`${item.mega}-menu`}
+                        onClick={() =>
+                          setOpenMenu((open) => (open === item.mega ? null : item.mega))
+                        }
+                        onKeyDown={onTriggerKeyDown(item.mega)}
+                        onBlur={onTriggerBlur(item.mega)}
                         className={cn(
                           linkBase,
                           'inline-flex items-center gap-1',
-                          servicesActive || megaOpen ? 'text-fg' : 'text-muted hover:text-fg',
+                          menus[item.mega].active || openMenu === item.mega
+                            ? 'text-fg'
+                            : 'text-muted hover:text-fg',
                         )}
                       >
                         {item.label}
@@ -123,10 +160,10 @@ export default function Header() {
                           aria-hidden="true"
                           className={cn(
                             'size-3.5 transition-transform duration-300',
-                            megaOpen && 'rotate-180',
+                            openMenu === item.mega && 'rotate-180',
                           )}
                         />
-                        {servicesActive ? <ActiveMark /> : null}
+                        {menus[item.mega].active ? <ActiveMark /> : null}
                       </button>
                     </li>
                   ) : (
@@ -176,11 +213,18 @@ export default function Header() {
         </div>
 
         <ServicesMegaMenu
-          open={megaOpen}
-          onOpen={openMega}
+          open={openMenu === 'services'}
+          onOpen={openMega('services')}
           onScheduleClose={scheduleCloseMega}
           onClose={closeMega}
-          triggerRef={triggerRef}
+          triggerRef={servicesTriggerRef}
+        />
+        <ProductsMegaMenu
+          open={openMenu === 'products'}
+          onOpen={openMega('products')}
+          onScheduleClose={scheduleCloseMega}
+          onClose={closeMega}
+          triggerRef={productsTriggerRef}
         />
         <ScrollProgressBar />
       </header>

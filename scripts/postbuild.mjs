@@ -22,7 +22,8 @@ for (const [key, value] of Object.entries(env)) {
 }
 
 const load = (file) => import(pathToFileURL(path.join(root, file)).href)
-const { allRoutes, pageMeta } = await load('src/config/seo.js')
+const { pageMeta } = await load('src/config/seo.js')
+const { allRoutes } = await load('src/config/sitemap.js')
 const { site } = await load('src/config/site.js')
 const { absoluteUrl } = await load('src/utils/structuredData.js')
 
@@ -36,6 +37,9 @@ const escapeHtml = (value) =>
 function renderHead(meta) {
   const url = absoluteUrl(meta.path)
   const image = absoluteUrl(meta.image || site.ogImage)
+  // A page's own share image brings its own size and alt text, if known.
+  const size = meta.image ? meta.imageSize : site.ogImageSize
+  const alt = meta.image ? meta.imageAlt : site.ogImageAlt
   const tags = [
     `<title>${escapeHtml(meta.title)}</title>`,
     `<meta name="description" content="${escapeHtml(meta.description)}" />`,
@@ -47,17 +51,15 @@ function renderHead(meta) {
     `<meta property="og:description" content="${escapeHtml(meta.description)}" />`,
     `<meta property="og:url" content="${escapeHtml(url)}" />`,
     `<meta property="og:image" content="${escapeHtml(image)}" />`,
-    meta.image ? null : `<meta property="og:image:width" content="${site.ogImageSize.width}" />`,
-    meta.image ? null : `<meta property="og:image:height" content="${site.ogImageSize.height}" />`,
-    meta.image ? null : `<meta property="og:image:alt" content="${escapeHtml(site.ogImageAlt)}" />`,
+    size ? `<meta property="og:image:width" content="${size.width}" />` : null,
+    size ? `<meta property="og:image:height" content="${size.height}" />` : null,
+    alt ? `<meta property="og:image:alt" content="${escapeHtml(alt)}" />` : null,
     `<meta property="og:locale" content="${site.locale}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escapeHtml(meta.title)}" />`,
     `<meta name="twitter:description" content="${escapeHtml(meta.description)}" />`,
     `<meta name="twitter:image" content="${escapeHtml(image)}" />`,
-    meta.image
-      ? null
-      : `<meta name="twitter:image:alt" content="${escapeHtml(site.ogImageAlt)}" />`,
+    alt ? `<meta name="twitter:image:alt" content="${escapeHtml(alt)}" />` : null,
     meta.jsonLd
       ? `<script type="application/ld+json" data-seo-jsonld>${JSON.stringify(meta.jsonLd).replace(/</g, '\\u003c')}</script>`
       : null,

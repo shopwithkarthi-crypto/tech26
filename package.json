@@ -12,6 +12,7 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
+    "brand-assets": "node scripts/brand-assets.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "node scripts/test.mjs run",

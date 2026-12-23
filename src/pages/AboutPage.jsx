@@ -42,6 +42,20 @@ export default function AboutPage() {
                 {paragraph}
               </p>
             ))}
+            <dl className="grid max-w-[60ch] gap-6 border-t border-line pt-8 sm:grid-cols-2">
+              <div>
+                <dt className="text-sm text-muted">{site.founder.role}</dt>
+                <dd className="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">
+                  {site.founder.name}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-sm text-muted">Where we work</dt>
+                <dd className="mt-1 font-display text-xl font-semibold tracking-[-0.02em]">
+                  {site.positioning}
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
       </section>

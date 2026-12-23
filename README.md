@@ -1,7 +1,8 @@
 # Tech26 — Everything Technology.
 
-The corporate website for **Tech26**: a React single-page application with immersive A-to-Z
-scrollytelling, an interactive WebGL hero, and dark and light themes.
+The corporate website for **Tech26**, based in Bengaluru and serving clients globally: a React
+single-page application with immersive A-to-Z scrollytelling, an interactive WebGL hero, the
+Tech26 product ecosystem (seven products, each with its own page), and dark and light themes.
 
 - **Stack:** React 19 (JavaScript/JSX only), Vite 6, Tailwind CSS 4, React Router 7, GSAP +
   ScrollTrigger, Motion for React, Lenis, Three.js with React Three Fiber, Lucide icons,
@@ -20,14 +21,15 @@ cp .env.example .env      # then fill in your real values
 npm run dev               # http://localhost:5173
 ```
 
-| Command           | What it does                                                         |
-| ----------------- | -------------------------------------------------------------------- |
-| `npm run dev`     | Start the development server with hot reload                         |
-| `npm run build`   | Production build, then write per-route SEO heads, sitemap and robots |
-| `npm run preview` | Serve the production build locally (http://localhost:4173)           |
-| `npm run lint`    | ESLint across the project                                            |
-| `npm test`        | Run the Vitest suite once                                            |
-| `npm run format`  | Format everything with Prettier                                      |
+| Command                | What it does                                                         |
+| ---------------------- | -------------------------------------------------------------------- |
+| `npm run dev`          | Start the development server with hot reload                         |
+| `npm run build`        | Production build, then write per-route SEO heads, sitemap and robots |
+| `npm run preview`      | Serve the production build locally (http://localhost:4173)           |
+| `npm run lint`         | ESLint across the project                                            |
+| `npm test`             | Run the Vitest suite once                                            |
+| `npm run format`       | Format everything with Prettier                                      |
+| `npm run brand-assets` | Regenerate product logos and share cards (see [Products](#products)) |
 
 ---
 
@@ -37,13 +39,17 @@ All site-specific values live in environment variables, read by
 [`src/config/site.js`](src/config/site.js). See [`.env.example`](.env.example) for the full,
 commented list. **Set these before going live:**
 
-| Variable               | Purpose                                                                       |
-| ---------------------- | ----------------------------------------------------------------------------- |
-| `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml`      |
-| `VITE_CONTACT_EMAIL`   | Shown across the site                                                         |
-| `VITE_CONTACT_PHONE`   | Optional phone number (hidden when empty)                                     |
-| `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code; every WhatsApp button is hidden without it |
-| `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer               |
+| Variable               | Purpose                                                                  | Default when empty              |
+| ---------------------- | ------------------------------------------------------------------------ | ------------------------------- |
+| `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml` | `https://tech26-two.vercel.app` |
+| `VITE_CONTACT_EMAIL`   | Shown across the site; demo requests are addressed to it                 | `karthiknstr@gmail.com`         |
+| `VITE_CONTACT_PHONE`   | Phone number                                                             | `+91 90808 95147`               |
+| `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code, digits only                           | `919080895147`                  |
+| `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer          | none                            |
+
+An empty variable uses the default. A variable that is set wins, so check the values already saved in
+the Vercel dashboard: an old placeholder there (for example `+91 00000 00000`) replaces the real
+number on the live site. Set `VITE_SITE_URL` to the final domain when it changes.
 
 `VITE_*` variables are embedded in the public bundle. **Never put secrets in them.**
 
@@ -53,9 +59,18 @@ There is no contact form. The contact page lists email, WhatsApp and phone, whic
 Set `VITE_WHATSAPP_NUMBER` to show the floating WhatsApp button on every page, the "Chat on WhatsApp"
 button in the closing banner, and the links in the contact page and footer.
 
-Service and product pages link to `/contact?service=mobile-apps` or
-`/contact?product=freight-logistics`, which puts that name in the email subject and the first WhatsApp
-message (`src/utils/contactLinks.js`).
+Service and product pages link to `/contact?service=mobile-apps` or `/contact?product=jewel26`,
+which puts that name in the email subject and the first WhatsApp message
+(`src/utils/contactLinks.js`).
+
+**Demo requests.** "Request a demo" buttons (product pages, product cards, the mega menu and the
+products page) open one form (`src/components/products/DemoRequestForm.jsx`), with the product
+already chosen when it is opened from a product. The site has no server to send forms, so a valid
+request opens the visitor's email app or WhatsApp with every field filled in, addressed to Tech26.
+The confirmation says exactly that: nothing is sent until the visitor presses send. If the app does
+not open, the visitor can open it again or copy the request. To receive requests directly instead,
+connect the form to a form service or an API in `handleSubmit`, and only then show a "sent"
+confirmation.
 
 ---
 
@@ -63,20 +78,22 @@ message (`src/utils/contactLinks.js`).
 
 Content is kept out of components so it can be edited in one place:
 
-| File                       | Contents                                                      |
-| -------------------------- | ------------------------------------------------------------- |
-| `src/data/alphabet.js`     | The 26 letters and their capabilities (the A-to-Z story)      |
-| `src/data/services.js`     | 12 services, groups, bento layout and engagement models       |
-| `src/data/products.js`     | Product concepts — all labelled "Planned offering"            |
-| `src/data/industries.js`   | Industries, challenges and solutions                          |
-| `src/data/technologies.js` | The technology stack by layer                                 |
-| `src/data/process.js`      | The seven delivery stages                                     |
-| `src/data/clients.js`      | Client names, industries and locations for the home page      |
-| `src/data/caseStudies.js`  | Demo case studies (`isDemo: true`)                            |
-| `src/data/articles.js`     | Insights articles and categories                              |
-| `src/data/company.js`      | About story, values, careers areas, hiring steps and openings |
-| `src/data/legal.js`        | Privacy policy and terms text                                 |
-| `src/config/seo.js`        | Page titles, descriptions and structured data for every route |
+| File                          | Contents                                                      |
+| ----------------------------- | ------------------------------------------------------------- |
+| `src/data/alphabet.js`        | The 26 letters and their capabilities (the A-to-Z story)      |
+| `src/data/services.js`        | 12 services, groups, bento layout and engagement models       |
+| `src/data/productIndex.js`    | Product names, categories, colours, marks and availability    |
+| `src/data/products.js`        | Product page content: modules, workflows, FAQs, SEO           |
+| `src/data/productPreviews.js` | Sample data for the illustrative product screens              |
+| `src/data/industries.js`      | Industries, challenges and solutions                          |
+| `src/data/technologies.js`    | The technology stack by layer                                 |
+| `src/data/process.js`         | The seven delivery stages                                     |
+| `src/data/clients.js`         | Client names, industries and locations for the home page      |
+| `src/data/caseStudies.js`     | Demo case studies (`isDemo: true`)                            |
+| `src/data/articles.js`        | Insights articles and categories                              |
+| `src/data/company.js`         | About story, values, careers areas, hiring steps and openings |
+| `src/data/legal.js`           | Privacy policy and terms text                                 |
+| `src/config/seo.js`           | Page titles, descriptions and structured data for every route |
 
 Before launch:
 
@@ -89,6 +106,40 @@ Before launch:
   you add analytics, cookies or other third-party services. Set `VITE_LEGAL_LAST_UPDATED`.
 - No statistics, client counts, awards or testimonials are included. Add them only when they are
   real and verifiable.
+- **Products** are all marked "Demo on request" (Web26: "Consultation on request"). Change
+  `status` in `src/data/productIndex.js` when a product launches; see below.
+- **Product screens** are illustrative concepts with sample data, and labelled as such. Replace
+  them with real screenshots when they exist.
+
+### Products
+
+The seven products (Jewel26, Core26, Stay26, Books26, Trade26, Web26, POS26) are configured in
+two files, and every product page, card, menu entry and SEO tag is generated from them:
+
+- `src/data/productIndex.js`: name, letter, category, filters, accent colour, tagline and
+  `status`. It is small because the header, footer and menus load it on every page. Text colours
+  for each theme are derived from the accent so they always meet WCAG AA contrast.
+- `src/data/products.js`: the page content (summary, challenges, modules and features, workflow,
+  industries, benefits, FAQs, SEO title and description). It loads only with the pages that use it.
+
+`status` is one of `available`, `beta`, `coming-soon` or `request-demo` (the default). Nothing is
+shown as launched unless its status says so, and there are no sign-in or download buttons.
+
+**Adding a product:** add an entry to both files with the same `slug`. Optionally add its screens
+to `src/data/productPreviews.js` and its mark to `src/assets/brands/productMarks.js` (without one
+it shows its letter). Then run `npm run brand-assets` to generate its logos and share card, or set
+`ogImage: null` to use the site's default card. The route, sitemap entry, menus and footer link
+follow automatically, and `src/data/products.test.js` checks the result.
+
+**Brand assets.** `public/brands/` holds each product's mark and its logo for light and dark
+backgrounds, as SVG with outlined text. `public/og/` holds the 1200 × 630 share cards.
+`scripts/brand-assets.mjs` draws them from the same shapes and colours the site uses. It needs three
+packages that the site does not, so install them first:
+
+```bash
+npm i --no-save opentype.js@1 @fontsource/sora@5 @resvg/resvg-js@2
+npm run brand-assets
+```
 
 ---
 
@@ -96,15 +147,18 @@ Before launch:
 
 ```
 src/
-  assets/          images, icons, fonts (see assets/README.md)
+  assets/          images, icons, fonts (see assets/README.md); brands/ holds the logo shapes
   components/
     animations/    SplitText, MaskReveal, Magnetic, Marquee, ScrollHighlight
     common/        Seo, Logo, Icon, ErrorBoundary, ClosingCTA, LegalPage, ScrollManager…
-    layout/        RootLayout, Header, ServicesMegaMenu, MobileMenu, AlphabetRail, Footer
+    layout/        RootLayout, Header, ServicesMegaMenu, ProductsMegaMenu, MobileMenu, Footer…
+    products/      ProductLogo, ProductCard, ProductGrid, ProductHero, ProductPreview,
+                   ProductWorkflow, ProductFeatures, ProductFAQ, DemoRequestForm/Dialog…
     three/         HeroVisual (loader + fallback), HeroParticles (R3F), particle shaders
     ui/            Button, PageHero, SectionHeading, Badge, BrowserFrame, ThemeToggle…
-  config/          site.js (brand, contact, env), seo.js (route metadata), theme.js (tokens)
-  context/         ThemeProvider, SmoothScrollProvider (Lenis)
+  config/          site.js (brand, contact, env), seo.js and productSeo.js (route metadata),
+                   sitemap.js (every indexable route), theme.js (tokens)
+  context/         ThemeProvider, SmoothScrollProvider (Lenis), DemoRequestProvider
   data/            all page content
   features/        home, services, products, industries, portfolio, insights
   hooks/           useMediaQuery, usePrefersReducedMotion, useTheme, useLenis/useScrollTo
@@ -114,6 +168,7 @@ src/
   utils/           gsap.js (plugin registration), structuredData.js, device.js, cn.js
 scripts/
   postbuild.mjs    per-route <head> prerendering, sitemap.xml, robots.txt, 404.html
+  brand-assets.mjs product logos (public/brands) and share cards (public/og)
 ```
 
 ### Design system
@@ -169,7 +224,10 @@ numbers), self-hosted through Fontsource.
 ## SEO and accessibility
 
 - Every route sets its title, description, canonical URL, Open Graph, Twitter card and JSON-LD
-  (`Organization`, `WebSite`, `Service`, `Article`, `BreadcrumbList`) through `<Seo />`.
+  (`Organization`, `WebSite`, `Service`, `SoftwareApplication`, `ItemList`, `Article`,
+  `BreadcrumbList`) through `<Seo />`. Product schema lists features only: no ratings, reviews,
+  offers or prices.
+- Each product page has its own share card in `public/og/`; `/products` uses `og/products.png`.
 - The share card is [`public/og-image.png`](public/og-image.png) (1200 × 630) and the home-screen
   icon is [`public/apple-touch-icon.png`](public/apple-touch-icon.png) (180 × 180). Replace both
   files at the same sizes to update them; the alt text lives in `src/config/site.js`.
@@ -182,8 +240,8 @@ numbers), self-hosted through Fontsource.
   search performance on other engines becomes a priority, the next step is full HTML prerendering
   (for example a `react-dom/static` build step or migrating routes to a framework with static
   generation).
-- Accessibility: semantic landmarks, a skip link, visible focus rings, a
-  keyboard-operable mega menu, a focus-trapped mobile menu, WAI-ARIA tabs for the product showcase,
+- Accessibility: semantic landmarks, a skip link, visible focus rings,
+  keyboard-operable mega menus (arrow keys, Home, End, Escape), a focus-trapped demo request dialog, a focus-trapped mobile menu, WAI-ARIA tabs for the product showcase,
   screen-reader copy for the visual A-to-Z story, and reduced-motion support throughout.
 
 ---

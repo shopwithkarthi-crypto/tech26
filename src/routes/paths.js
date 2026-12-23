@@ -5,6 +5,7 @@ export const paths = {
   services: '/services',
   service: (slug) => `/services/${slug}`,
   products: '/products',
+  product: (slug) => `/products/${slug}`,
   industries: '/industries',
   industry: (slug) => `/industries#${slug}`,
   portfolio: '/portfolio',

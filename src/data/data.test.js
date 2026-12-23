@@ -4,10 +4,9 @@ import { bentoOrder, services } from './services.js'
 import { industries } from './industries.js'
 import { caseStudies } from './caseStudies.js'
 import { articleCategories, articles } from './articles.js'
-import { products } from './products.js'
 import { clients } from './clients.js'
 import { allTechnologies } from './technologies.js'
-import { allRoutes } from '../config/seo.js'
+import { allRoutes } from '../config/sitemap.js'
 
 const serviceSlugs = new Set(services.map((service) => service.slug))
 
@@ -30,11 +29,10 @@ describe('content integrity', () => {
     expect([...bentoOrder].sort()).toEqual([...serviceSlugs].sort())
   })
 
-  it('references only known services from industries and products', () => {
+  it('references only known services from industries', () => {
     industries.forEach((industry) =>
       industry.services.forEach((slug) => expect(serviceSlugs.has(slug)).toBe(true)),
     )
-    products.forEach((product) => expect(serviceSlugs.has(product.service)).toBe(true))
   })
 
   it('uses only technologies from the published stack', () => {

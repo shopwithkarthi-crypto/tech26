@@ -22,6 +22,11 @@
   --color-line-strong: var(--c-line-strong);
   --color-accent: var(--c-accent);
   --color-danger: var(--c-danger);
+
+  /* Product colours, set per product by `.product-scope` (see below). */
+  --color-product: var(--p-accent);
+  --color-product-ink: var(--p-ink);
+  --color-on-product: var(--p-on-accent);
 }
 
 @theme {
@@ -70,6 +75,12 @@
   }
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 @keyframes pulse-dot {
   0% {
     transform: scale(1);
@@ -109,7 +120,7 @@
   --c-surface: #f5f7fa;
   --c-surface-2: #eaeef4;
   --c-fg: #0f172a;
-  --c-muted: #64748b;
+  --c-muted: #5c6b80;
   --c-faint: rgb(100 116 139 / 0.7);
   --c-line: rgb(15 23 42 / 0.1);
   --c-line-strong: rgb(15 23 42 / 0.22);
@@ -120,6 +131,31 @@
   --c-logo-violet: #6433fb;
   --c-logo-ink: #010c38;
   color-scheme: light;
+}
+
+/* ------------------------------------------------------------------ */
+/* Product colours                                                      */
+/* Each product sets its accent on a `.product-scope` element (inline   */
+/* variables from `productStyle()`). `--p-ink` is the accent adjusted   */
+/* to read at 4.5:1 or more as text on the current theme; `--p-accent`  */
+/* is the brand colour itself, for fills, with `--p-on-accent` on top.  */
+/* Outside a scope they fall back to the site accent.                   */
+/* ------------------------------------------------------------------ */
+:root {
+  --p-accent: #2563eb;
+  --p-on-accent: #ffffff;
+  --p-ink: var(--c-accent);
+  --p-glow: rgb(67 136 255 / 0.25);
+}
+
+.product-scope {
+  --p-ink: var(--p-ink-dark);
+  --p-glow: color-mix(in srgb, var(--p-accent) 22%, transparent);
+}
+
+[data-theme='light'] .product-scope {
+  --p-ink: var(--p-ink-light);
+  --p-glow: color-mix(in srgb, var(--p-accent) 16%, transparent);
 }
 
 /* ------------------------------------------------------------------ */

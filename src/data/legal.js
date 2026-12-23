@@ -17,9 +17,10 @@ export const privacySections = [
     id: 'information',
     title: 'Information we collect',
     body: [
-      `We collect only the information you choose to send us by ${contact.whatsapp ? 'email or WhatsApp' : 'email'}:`,
+      `We collect only the information you choose to send us by ${contact.whatsapp ? 'email or WhatsApp' : 'email'}, including a demo request:`,
       [
         'Your name and the contact details you write from',
+        'Your company name, the product you are interested in and your business requirements, if you include them',
         'Your project description and any other details you include',
       ],
       'This website does not use advertising or analytics cookies. Your light or dark theme preference is stored in your own browser (local storage) and is never sent to us.',
@@ -36,7 +37,7 @@ export const privacySections = [
     id: 'sharing',
     title: 'Service providers',
     body: [
-      'This website has no forms and does not store messages. Email you send us is delivered and stored by our email provider.',
+      'This website does not store messages. The demo request form does not send anything to a server: it opens your own email app or WhatsApp with your request filled in, and nothing reaches us until you send it there. Email you send us is delivered and stored by our email provider.',
       ...(contact.whatsapp
         ? [
             'Chats you start through the WhatsApp links are handled by WhatsApp under its own privacy policy.',
@@ -86,7 +87,7 @@ export const termsSections = [
     title: 'Website content',
     body: [
       'Content on this website is provided for general information. We work to keep it accurate and current but do not guarantee that it is complete or free of errors.',
-      'Products described as planned offerings are not yet available, and their features may change. Demo projects in our portfolio are illustrative concepts, not descriptions of work for specific clients.',
+      'Each product page shows that product’s availability. Product features may change, and product screens shown on this website are illustrative concepts with sample data. Demo projects in our portfolio are illustrative concepts, not descriptions of work for specific clients.',
     ],
   },
   {
