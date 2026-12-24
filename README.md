@@ -42,7 +42,7 @@ commented list. **Set these before going live:**
 | Variable               | Purpose                                                                  | Default when empty              |
 | ---------------------- | ------------------------------------------------------------------------ | ------------------------------- |
 | `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml` | `https://tech26-two.vercel.app` |
-| `VITE_CONTACT_EMAIL`   | Shown across the site; demo requests are addressed to it                 | `karthiknstr@gmail.com`         |
+| `VITE_CONTACT_EMAIL`   | Shown across the site; demo requests are addressed to it                 | `tech26.co@gmail.com`           |
 | `VITE_CONTACT_PHONE`   | Phone number                                                             | `+91 90808 95147`               |
 | `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code, digits only                           | `919080895147`                  |
 | `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer          | none                            |

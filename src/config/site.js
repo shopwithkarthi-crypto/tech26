@@ -37,8 +37,8 @@ export const site = {
 }
 
 export const contact = {
-  email: read('VITE_CONTACT_EMAIL', 'karthiknstr@gmail.com'),
-  careersEmail: read('VITE_CAREERS_EMAIL', read('VITE_CONTACT_EMAIL', 'karthiknstr@gmail.com')),
+  email: read('VITE_CONTACT_EMAIL', 'tech26.co@gmail.com'),
+  careersEmail: read('VITE_CAREERS_EMAIL', read('VITE_CONTACT_EMAIL', 'tech26.co@gmail.com')),
   phone: read('VITE_CONTACT_PHONE', '+91 90808 95147'),
   whatsapp: read('VITE_WHATSAPP_NUMBER', '+91 90808 95147').replace(/\D/g, ''),
   whatsappMessage: 'Hi Tech26, I would like to discuss a project.',
