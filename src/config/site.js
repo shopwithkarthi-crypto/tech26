@@ -22,7 +22,7 @@ export const site = {
   description:
     'Tech26 is a technology company based in Bengaluru, India, building software products, web and mobile applications, AI automation and cloud solutions for businesses worldwide. From A to Z — everything technology.',
   positioning: 'Based in Bengaluru. Serving Globally.',
-  url: read('VITE_SITE_URL', 'https://tech26-two.vercel.app').replace(/\/+$/, ''),
+  url: read('VITE_SITE_URL', 'https://www.tech26.co.in').replace(/\/+$/, ''),
   locale: 'en_IN',
   language: 'en',
   country: 'India',

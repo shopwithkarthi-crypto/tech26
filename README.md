@@ -39,13 +39,13 @@ All site-specific values live in environment variables, read by
 [`src/config/site.js`](src/config/site.js). See [`.env.example`](.env.example) for the full,
 commented list. **Set these before going live:**
 
-| Variable               | Purpose                                                                  | Default when empty              |
-| ---------------------- | ------------------------------------------------------------------------ | ------------------------------- |
-| `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml` | `https://tech26-two.vercel.app` |
-| `VITE_CONTACT_EMAIL`   | Shown across the site; demo requests are addressed to it                 | `tech26.co@gmail.com`           |
-| `VITE_CONTACT_PHONE`   | Phone number                                                             | `+91 90808 95147`               |
-| `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code, digits only                           | `919080895147`                  |
-| `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer          | none                            |
+| Variable               | Purpose                                                                  | Default when empty         |
+| ---------------------- | ------------------------------------------------------------------------ | -------------------------- |
+| `VITE_SITE_URL`        | Public URL — used for canonical links, Open Graph tags and `sitemap.xml` | `https://www.tech26.co.in` |
+| `VITE_CONTACT_EMAIL`   | Shown across the site; demo requests are addressed to it                 | `tech26.co@gmail.com`      |
+| `VITE_CONTACT_PHONE`   | Phone number                                                             | `+91 90808 95147`          |
+| `VITE_WHATSAPP_NUMBER` | WhatsApp number with country code, digits only                           | `919080895147`             |
+| `VITE_SOCIAL_*`        | Social profiles — only the ones you set are shown in the footer          | none                       |
 
 An empty variable uses the default. A variable that is set wins, so check the values already saved in
 the Vercel dashboard: an old placeholder there (for example `+91 00000 00000`) replaces the real
